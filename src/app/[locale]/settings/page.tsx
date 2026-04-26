@@ -208,7 +208,7 @@ export default async function SettingsPage({
 
       <StencilDivider label="REGULATORY FRAMEWORK" />
 
-      <StandardsPanel />
+      <StandardsPanel locale={locale} />
     </section>
   );
 }

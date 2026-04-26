@@ -18,35 +18,68 @@ interface Hypothesis {
   evidenceAgainst: string[];
 }
 
-const HYPOTHESIS_LIBRARY: Hypothesis[] = [
-  {
-    id: 'h1',
-    title: 'Deriva parametrica del processo (cpk < 1.33)',
-    explanation:
-      'La distribuzione dei risultati misurati mostra uno slittamento sistematico oltre il limite superiore di controllo. Compatibile con usura utensile o variazione di taratura.',
-    likelihood: 0.78,
-    evidenceFor: ['SPC drift (7 giorni)', 'CpK 1.14', 'Lot Hold 3x'],
-    evidenceAgainst: ['Cambio utensile recente'],
-  },
-  {
-    id: 'h2',
-    title: 'Variazione materiale in ingresso (supplier Tier 2)',
-    explanation:
-      'Il lotto in ingresso dal fornitore presenta proprietà meccaniche marginali rispetto alla specifica. Correlazione temporale con audit run REPORTED.',
-    likelihood: 0.64,
-    evidenceFor: ['Cert Tier-2 scaduto', 'Lot ID corrisponde'],
-    evidenceAgainst: ['Test durezza OK'],
-  },
-  {
-    id: 'h3',
-    title: 'Errore di etichettatura / tracciabilità lotto',
-    explanation:
-      'Discrepanza tra numero di lotto fisico e record MES. Clausola IATF 8.5.2.1 non pienamente coperta sul Control Plan.',
-    likelihood: 0.41,
-    evidenceFor: ['Control Plan v1.2 manca campo LOT'],
-    evidenceAgainst: ['Etichetta leggibile'],
-  },
-];
+type Lang = 'it' | 'en';
+
+const HYPOTHESIS_LIBRARY: Record<Lang, Hypothesis[]> = {
+  it: [
+    {
+      id: 'h1',
+      title: 'Deriva parametrica del processo (cpk < 1.33)',
+      explanation:
+        'La distribuzione dei risultati misurati mostra uno slittamento sistematico oltre il limite superiore di controllo. Compatibile con usura utensile o variazione di taratura.',
+      likelihood: 0.78,
+      evidenceFor: ['SPC drift (7 giorni)', 'CpK 1.14', 'Lot Hold 3x'],
+      evidenceAgainst: ['Cambio utensile recente'],
+    },
+    {
+      id: 'h2',
+      title: 'Variazione materiale in ingresso (supplier Tier 2)',
+      explanation:
+        'Il lotto in ingresso dal fornitore presenta proprietà meccaniche marginali rispetto alla specifica. Correlazione temporale con audit run REPORTED.',
+      likelihood: 0.64,
+      evidenceFor: ['Cert Tier-2 scaduto', 'Lot ID corrisponde'],
+      evidenceAgainst: ['Test durezza OK'],
+    },
+    {
+      id: 'h3',
+      title: 'Errore di etichettatura / tracciabilità lotto',
+      explanation:
+        'Discrepanza tra numero di lotto fisico e record MES. Clausola IATF 8.5.2.1 non pienamente coperta sul Control Plan.',
+      likelihood: 0.41,
+      evidenceFor: ['Control Plan v1.2 manca campo LOT'],
+      evidenceAgainst: ['Etichetta leggibile'],
+    },
+  ],
+  en: [
+    {
+      id: 'h1',
+      title: 'Process parameter drift (Cpk < 1.33)',
+      explanation:
+        'The measured-results distribution shows a systematic shift beyond the upper control limit. Compatible with tool wear or calibration variation.',
+      likelihood: 0.78,
+      evidenceFor: ['SPC drift (7 days)', 'CpK 1.14', 'Lot Hold 3x'],
+      evidenceAgainst: ['Recent tool change'],
+    },
+    {
+      id: 'h2',
+      title: 'Incoming material variation (Tier-2 supplier)',
+      explanation:
+        'The incoming supplier lot shows mechanical properties marginal to specification. Time correlation with the REPORTED audit run.',
+      likelihood: 0.64,
+      evidenceFor: ['Tier-2 cert expired', 'Lot ID matches'],
+      evidenceAgainst: ['Hardness test OK'],
+    },
+    {
+      id: 'h3',
+      title: 'Labelling / lot traceability error',
+      explanation:
+        'Discrepancy between physical lot number and MES record. IATF clause 8.5.2.1 not fully covered by the Control Plan.',
+      likelihood: 0.41,
+      evidenceFor: ['Control Plan v1.2 missing LOT field'],
+      evidenceAgainst: ['Label legible'],
+    },
+  ],
+};
 
 interface Props {
   findings: FindingRow[];
@@ -54,7 +87,7 @@ interface Props {
 }
 
 export function RcaWorkspace({ findings, locale }: Props) {
-  void locale;
+  const lang: Lang = locale === 'en' ? 'en' : 'it';
   const t = useTranslations('rca');
   const [selected, setSelected] = useState<FindingRow | null>(findings[0] ?? null);
   const [hypotheses, setHypotheses] = useState<Hypothesis[] | null>(null);
@@ -65,7 +98,7 @@ export function RcaWorkspace({ findings, locale }: Props) {
     setHypotheses(null);
     start(async () => {
       await new Promise((r) => setTimeout(r, 650));
-      setHypotheses(HYPOTHESIS_LIBRARY);
+      setHypotheses(HYPOTHESIS_LIBRARY[lang]);
     });
   };
 

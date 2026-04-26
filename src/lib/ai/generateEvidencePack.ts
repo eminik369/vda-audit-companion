@@ -1,6 +1,7 @@
 import 'server-only';
 
 import { prisma } from '@/lib/db';
+import type { Locale } from '@/lib/enums';
 import { sha256Hex } from '@/lib/hash';
 
 import { clamp, safeJsonParse, simulateDelay } from './shared';
@@ -28,12 +29,25 @@ export interface EvidencePackResult {
 
 interface EvidencePackInput {
   auditRunId: string;
+  locale?: Locale;
 }
+
+const PACK_COPY = {
+  it: {
+    capaTitle: (ncNumber: string) => `CAPA per ${ncNumber}`,
+  },
+  en: {
+    capaTitle: (ncNumber: string) => `CAPA for ${ncNumber}`,
+  },
+} as const;
 
 export async function generateEvidencePack(
   input: EvidencePackInput,
 ): Promise<EvidencePackResult> {
   await simulateDelay(`pack:${input.auditRunId}`, 500, 1100);
+
+  const locale: Locale = input.locale ?? 'it';
+  const t = PACK_COPY[locale];
 
   const run = await prisma.auditRun.findUnique({
     where: { id: input.auditRunId },
@@ -142,7 +156,7 @@ export async function generateEvidencePack(
         items.push({
           type: 'capaAction',
           id: finding.nonconformity.capa.id,
-          title: `CAPA for ${finding.nonconformity.ncNumber}`,
+          title: t.capaTitle(finding.nonconformity.ncNumber),
         });
       }
     }

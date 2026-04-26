@@ -236,7 +236,7 @@ async function seedPlantsAndSites(): Promise<{ plants: SeedPlant[] }> {
   await prisma.plant.create({
     data: {
       code: 'TOR-01',
-      name: 'Torino Manufacturing — Stabilimento 1',
+      name: 'Torino Manufacturing — Plant 1',
       city: 'Torino',
       country: 'IT',
     },
@@ -244,7 +244,7 @@ async function seedPlantsAndSites(): Promise<{ plants: SeedPlant[] }> {
   await prisma.plant.create({
     data: {
       code: 'TOR-02',
-      name: 'Torino Manufacturing — Stabilimento 2',
+      name: 'Torino Manufacturing — Plant 2',
       city: 'Torino',
       country: 'IT',
     },
@@ -273,12 +273,12 @@ async function seedPlantsAndSites(): Promise<{ plants: SeedPlant[] }> {
 
   await prisma.site.createMany({
     data: [
-      { plantId: tor1.id, code: 'TOR-01-L1', name: 'Linea 1 — Gruppi frenanti', kind: 'PRODUCTION_LINE' },
-      { plantId: tor1.id, code: 'TOR-01-L2', name: 'Linea 2 — Semialberi', kind: 'PRODUCTION_LINE' },
-      { plantId: tor1.id, code: 'TOR-01-LAB', name: 'Laboratorio Metrologia Torino', kind: 'LAB' },
-      { plantId: tor2.id, code: 'TOR-02-L3', name: 'Linea 3 — Cablaggi HV', kind: 'PRODUCTION_LINE' },
-      { plantId: tor2.id, code: 'TOR-02-WH', name: 'Magazzino Torino 2', kind: 'WAREHOUSE' },
-      { plantId: wob.id, code: 'WOB-01-L1', name: 'Linie 1 — EV Battery Pack', kind: 'PRODUCTION_LINE' },
+      { plantId: tor1.id, code: 'TOR-01-L1', name: 'Line 1 — Brake Assemblies', kind: 'PRODUCTION_LINE' },
+      { plantId: tor1.id, code: 'TOR-01-L2', name: 'Line 2 — Drive Shafts', kind: 'PRODUCTION_LINE' },
+      { plantId: tor1.id, code: 'TOR-01-LAB', name: 'Torino Metrology Laboratory', kind: 'LAB' },
+      { plantId: tor2.id, code: 'TOR-02-L3', name: 'Line 3 — HV Wiring Harnesses', kind: 'PRODUCTION_LINE' },
+      { plantId: tor2.id, code: 'TOR-02-WH', name: 'Torino 2 Warehouse', kind: 'WAREHOUSE' },
+      { plantId: wob.id, code: 'WOB-01-L1', name: 'Line 1 — EV Battery Pack', kind: 'PRODUCTION_LINE' },
       { plantId: wob.id, code: 'WOB-01-OFF', name: 'Quality Office Wolfsburg', kind: 'OFFICE' },
     ],
   });
@@ -306,7 +306,7 @@ const USER_DEFS: Array<{
   plantCode: string;
   certifications: string[];
 }> = [
-  { email: 'mario.rossi@plant.example', name: 'Mario Rossi', role: 'ADMIN', locale: 'it', department: 'Direzione Qualità', plantCode: 'TOR-01', certifications: ['IATF Lead Auditor VDA-QMC #IT-2020-1174', 'VDA 6.3 Auditor', 'ISO 19011:2018', 'IRCA Lead Auditor ISO 9001'] },
+  { email: 'mario.rossi@plant.example', name: 'Mario Rossi', role: 'ADMIN', locale: 'it', department: 'Quality Management', plantCode: 'TOR-01', certifications: ['IATF Lead Auditor VDA-QMC #IT-2020-1174', 'VDA 6.3 Auditor', 'ISO 19011:2018', 'IRCA Lead Auditor ISO 9001'] },
   { email: 'giulia.romano@company.it', name: 'Giulia Romano', role: 'QUALITY_MGR', locale: 'it', department: 'Quality Assurance', plantCode: 'TOR-01', certifications: ['VDA 6.5 Auditor', 'Six Sigma Black Belt'] },
   { email: 'markus.hoffmann@company.de', name: 'Markus Hoffmann', role: 'QUALITY_MGR', locale: 'en', department: 'Quality Assurance', plantCode: 'WOB-01', certifications: ['VDA 6.5 Auditor', 'IATF Internal Auditor'] },
   { email: 'chiara.bianchi@company.it', name: 'Chiara Bianchi', role: 'QUALITY_MGR', locale: 'it', department: 'Customer Quality', plantCode: 'TOR-02', certifications: ['IATF Lead Auditor'] },
@@ -449,18 +449,18 @@ interface SeedSupplier {
 async function seedProducts(customers: SeedCustomer[]): Promise<SeedProduct[]> {
   const byCode = Object.fromEntries(customers.map((c) => [c.code, c] as const));
   const defs: Array<{ partNumber: string; family: string; description: string; customerCode: string; plantCode: string; productionLine: string; status: string; safety: boolean; regulated: boolean }> = [
-    { partNumber: 'VW-1K0-407-151-AA', family: 'DRIVE_SHAFT', description: 'Semialbero anteriore DX per piattaforma MQB — longheria 612mm', customerCode: 'VW', plantCode: 'TOR-01', productionLine: 'Line-2 Torino', status: 'SERIAL', safety: true, regulated: false },
-    { partNumber: 'VW-8V0-521-055-D', family: 'DRIVE_SHAFT', description: 'Semialbero posteriore SX — applicazione Golf 8 GTI', customerCode: 'VW', plantCode: 'TOR-01', productionLine: 'Line-2 Torino', status: 'SERIAL', safety: true, regulated: false },
-    { partNumber: 'MB-9A3B-447021-A', family: 'BRAKE_CALIPER', description: 'Pinza freno anteriore 6-pistoncini per MB EQE', customerCode: 'MB', plantCode: 'TOR-01', productionLine: 'Line-1 Torino', status: 'SERIAL', safety: true, regulated: true },
-    { partNumber: 'BMW-6851-EN-2-PX', family: 'BRAKE_CALIPER', description: 'Pinza freno posteriore per BMW iX M60', customerCode: 'BMW', plantCode: 'TOR-01', productionLine: 'Line-1 Torino', status: 'SERIAL', safety: true, regulated: true },
-    { partNumber: 'AUDI-8V0-971-712-E', family: 'HARNESS', description: 'Cablaggio porta anteriore lato guida Audi A4 B9 MLBevo', customerCode: 'AUDI', plantCode: 'TOR-02', productionLine: 'Line-3 Torino 2', status: 'SERIAL', safety: false, regulated: false },
-    { partNumber: 'POR-9J1-935-100-AC', family: 'CONNECTOR_HV', description: 'Connettore HV 800V Taycan — pinout 6-pole Amphenol Radsok', customerCode: 'POR', plantCode: 'TOR-02', productionLine: 'Line-3 Torino 2', status: 'SERIAL', safety: true, regulated: true },
-    { partNumber: 'VW-5WA-937-087-K', family: 'ECU', description: 'BCM Body Control Module — ID.4 MEB platform', customerCode: 'VW', plantCode: 'WOB-01', productionLine: 'Linie-1 Wolfsburg', status: 'SERIAL', safety: false, regulated: true },
-    { partNumber: 'VW-1EA-915-591-AB', family: 'EV_BATTERY_MODULE', description: 'Modulo batteria NMC 12S1P per VW ID.Buzz', customerCode: 'VW', plantCode: 'WOB-01', productionLine: 'Linie-1 Wolfsburg', status: 'PPAP', safety: true, regulated: true },
-    { partNumber: 'MB-2058201639', family: 'HEADLAMP', description: 'Proiettore LED Multibeam Classe C W206', customerCode: 'MB', plantCode: 'TOR-02', productionLine: 'Line-3 Torino 2', status: 'SERIAL', safety: false, regulated: true },
-    { partNumber: 'STEL-A1K00-00134', family: 'AIRBAG_MODULE', description: 'Modulo airbag passeggero — Jeep Grand Cherokee WL', customerCode: 'STEL', plantCode: 'TOR-01', productionLine: 'Line-1 Torino', status: 'SERIAL', safety: true, regulated: true },
-    { partNumber: 'BMW-66209471010', family: 'SENSOR_ULTRASONIC', description: 'Sensore parcheggio ultrasuoni 48kHz — paraurti posteriore G20', customerCode: 'BMW', plantCode: 'TOR-02', productionLine: 'Line-3 Torino 2', status: 'SERIAL', safety: false, regulated: false },
-    { partNumber: 'AUDI-4M0-881-405-BR', family: 'SEAT_FRAME', description: 'Struttura sedile sportivo S-Line Q7 4M', customerCode: 'AUDI', plantCode: 'TOR-01', productionLine: 'Line-1 Torino', status: 'PRE_SERIAL', safety: true, regulated: false },
+    { partNumber: 'VW-1K0-407-151-AA', family: 'DRIVE_SHAFT', description: 'Front RH drive shaft for MQB platform — 612mm length', customerCode: 'VW', plantCode: 'TOR-01', productionLine: 'Line-2 Torino', status: 'SERIAL', safety: true, regulated: false },
+    { partNumber: 'VW-8V0-521-055-D', family: 'DRIVE_SHAFT', description: 'Rear LH drive shaft — Golf 8 GTI application', customerCode: 'VW', plantCode: 'TOR-01', productionLine: 'Line-2 Torino', status: 'SERIAL', safety: true, regulated: false },
+    { partNumber: 'MB-9A3B-447021-A', family: 'BRAKE_CALIPER', description: 'Front 6-piston brake caliper for MB EQE', customerCode: 'MB', plantCode: 'TOR-01', productionLine: 'Line-1 Torino', status: 'SERIAL', safety: true, regulated: true },
+    { partNumber: 'BMW-6851-EN-2-PX', family: 'BRAKE_CALIPER', description: 'Rear brake caliper for BMW iX M60', customerCode: 'BMW', plantCode: 'TOR-01', productionLine: 'Line-1 Torino', status: 'SERIAL', safety: true, regulated: true },
+    { partNumber: 'AUDI-8V0-971-712-E', family: 'HARNESS', description: 'Driver-side front door harness Audi A4 B9 MLBevo', customerCode: 'AUDI', plantCode: 'TOR-02', productionLine: 'Line-3 Torino 2', status: 'SERIAL', safety: false, regulated: false },
+    { partNumber: 'POR-9J1-935-100-AC', family: 'CONNECTOR_HV', description: 'HV 800V connector Taycan — 6-pole Amphenol Radsok pinout', customerCode: 'POR', plantCode: 'TOR-02', productionLine: 'Line-3 Torino 2', status: 'SERIAL', safety: true, regulated: true },
+    { partNumber: 'VW-5WA-937-087-K', family: 'ECU', description: 'BCM Body Control Module — ID.4 MEB platform', customerCode: 'VW', plantCode: 'WOB-01', productionLine: 'Line-1 Wolfsburg', status: 'SERIAL', safety: false, regulated: true },
+    { partNumber: 'VW-1EA-915-591-AB', family: 'EV_BATTERY_MODULE', description: 'NMC 12S1P battery module for VW ID.Buzz', customerCode: 'VW', plantCode: 'WOB-01', productionLine: 'Line-1 Wolfsburg', status: 'PPAP', safety: true, regulated: true },
+    { partNumber: 'MB-2058201639', family: 'HEADLAMP', description: 'LED Multibeam headlamp C-Class W206', customerCode: 'MB', plantCode: 'TOR-02', productionLine: 'Line-3 Torino 2', status: 'SERIAL', safety: false, regulated: true },
+    { partNumber: 'STEL-A1K00-00134', family: 'AIRBAG_MODULE', description: 'Passenger airbag module — Jeep Grand Cherokee WL', customerCode: 'STEL', plantCode: 'TOR-01', productionLine: 'Line-1 Torino', status: 'SERIAL', safety: true, regulated: true },
+    { partNumber: 'BMW-66209471010', family: 'SENSOR_ULTRASONIC', description: '48kHz ultrasonic parking sensor — G20 rear bumper', customerCode: 'BMW', plantCode: 'TOR-02', productionLine: 'Line-3 Torino 2', status: 'SERIAL', safety: false, regulated: false },
+    { partNumber: 'AUDI-4M0-881-405-BR', family: 'SEAT_FRAME', description: 'S-Line sport seat frame Q7 4M', customerCode: 'AUDI', plantCode: 'TOR-01', productionLine: 'Line-1 Torino', status: 'PRE_SERIAL', safety: true, regulated: false },
   ];
 
   await prisma.product.createMany({
@@ -568,77 +568,77 @@ async function seedChecklistTemplates(): Promise<SeedChecklistTemplate[]> {
   const templates: Array<{ name: string; description: string; locale: string; version: string; items: Array<{ category: string; clauseRef: string; question: string; severity: string }> }> = [
     {
       name: 'VDA 6.5 — Dimensional / Functional / Material',
-      description: 'Template base VDA 6.5 per verifica dimensionale, funzionale e materiale su audit di prodotto.',
-      locale: 'it',
+      description: 'Baseline VDA 6.5 template covering dimensional, functional and material checks for product audits.',
+      locale: 'en',
       version: '2.1',
       items: [
-        { category: 'DIMENSIONAL', clauseRef: 'VDA 6.5 §5.1', question: 'Il piano di controllo dimensionale è aggiornato ed applicabile al codice in audit?', severity: 'MAJOR' },
-        { category: 'DIMENSIONAL', clauseRef: 'VDA 6.5 §5.1', question: 'Le tolleranze dei 5 CC (Critical Characteristics) sono verificate con strumenti calibrati?', severity: 'CRITICAL' },
-        { category: 'DIMENSIONAL', clauseRef: 'IATF 8.3.3.1', question: 'Il rapporto di misura riporta SN/lotto, operatore, data, strumento e target?', severity: 'MAJOR' },
-        { category: 'FUNCTIONAL', clauseRef: 'VDA 6.5 §5.2', question: 'I test funzionali coprono la specifica cliente al 100%?', severity: 'CRITICAL' },
-        { category: 'FUNCTIONAL', clauseRef: 'VDA 6.5 §5.2', question: "Il pezzo supera il burn-in minimo richiesto dall'IATF clause 8.3?", severity: 'MAJOR' },
-        { category: 'FUNCTIONAL', clauseRef: 'VDA 6.5 §5.2', question: "In caso di fail, l'attrezzatura di test identifica correttamente la characteristic guasta?", severity: 'MAJOR' },
-        { category: 'MATERIAL', clauseRef: 'VDA 6.5 §5.1', question: 'Il materiale proviene da fornitore qualificato con certificato 3.1 EN10204?', severity: 'CRITICAL' },
-        { category: 'MATERIAL', clauseRef: 'IATF 8.3.3.1', question: 'La composizione chimica rispetta la distinta base approvata?', severity: 'MAJOR' },
-        { category: 'MATERIAL', clauseRef: 'IATF 8.3.3.1', question: 'Durata di conservazione del lotto a magazzino è entro shelf-life?', severity: 'MINOR' },
-        { category: 'DOCUMENTATION', clauseRef: 'IATF 8.3.3.1', question: 'La release è firmata da QM autorizzato (e-signature o cartacea)?', severity: 'MAJOR' },
-        { category: 'TRACEABILITY', clauseRef: 'IATF 8.5.2.1', question: 'Il numero di lotto è univoco e leggibile a Aztec-code scanner?', severity: 'CRITICAL' },
-        { category: 'SAFETY', clauseRef: 'VDA 6.5 §6.1', question: "I DPI dell'operatore di test sono conformi al rischio identificato nella PFMEA?", severity: 'MAJOR' },
+        { category: 'DIMENSIONAL', clauseRef: 'VDA 6.5 §5.1', question: 'Is the dimensional control plan up to date and applicable to the part under audit?', severity: 'MAJOR' },
+        { category: 'DIMENSIONAL', clauseRef: 'VDA 6.5 §5.1', question: 'Are the tolerances of the 5 CCs (Critical Characteristics) verified with calibrated instruments?', severity: 'CRITICAL' },
+        { category: 'DIMENSIONAL', clauseRef: 'IATF 8.3.3.1', question: 'Does the measurement report list SN/lot, operator, date, instrument and target?', severity: 'MAJOR' },
+        { category: 'FUNCTIONAL', clauseRef: 'VDA 6.5 §5.2', question: 'Do the functional tests cover the customer specification at 100%?', severity: 'CRITICAL' },
+        { category: 'FUNCTIONAL', clauseRef: 'VDA 6.5 §5.2', question: 'Does the part pass the minimum burn-in required by IATF clause 8.3?', severity: 'MAJOR' },
+        { category: 'FUNCTIONAL', clauseRef: 'VDA 6.5 §5.2', question: 'On a fail, does the test rig correctly identify the failed characteristic?', severity: 'MAJOR' },
+        { category: 'MATERIAL', clauseRef: 'VDA 6.5 §5.1', question: 'Is the material from a qualified supplier with EN10204 3.1 certificate?', severity: 'CRITICAL' },
+        { category: 'MATERIAL', clauseRef: 'IATF 8.3.3.1', question: 'Does the chemical composition match the approved BoM?', severity: 'MAJOR' },
+        { category: 'MATERIAL', clauseRef: 'IATF 8.3.3.1', question: 'Is the lot storage duration within the declared shelf-life?', severity: 'MINOR' },
+        { category: 'DOCUMENTATION', clauseRef: 'IATF 8.3.3.1', question: 'Is the release signed by an authorised QM (e-signature or wet ink)?', severity: 'MAJOR' },
+        { category: 'TRACEABILITY', clauseRef: 'IATF 8.5.2.1', question: 'Is the lot number unique and readable by an Aztec-code scanner?', severity: 'CRITICAL' },
+        { category: 'SAFETY', clauseRef: 'VDA 6.5 §6.1', question: 'Is the test operator PPE consistent with the risk identified in the PFMEA?', severity: 'MAJOR' },
       ],
     },
     {
       name: 'VDA 6.5 — Packaging & Labelling',
-      description: 'Template per audit imballaggio e etichettatura secondo VW LabelTrax + VDA-KLT.',
-      locale: 'it',
+      description: 'Template for packaging and labelling audits per VW LabelTrax + VDA-KLT.',
+      locale: 'en',
       version: '1.4',
       items: [
-        { category: 'PACKAGING', clauseRef: 'VDA 6.5 §5.3', question: 'Imballo primario/secondario corrisponde alla scheda imballo cliente approvata?', severity: 'MAJOR' },
-        { category: 'PACKAGING', clauseRef: 'VDA 6.5 §5.3', question: 'I contenitori VDA-KLT sono puliti (residui <50 mg/m²) prima del riempimento?', severity: 'MAJOR' },
-        { category: 'LABELING', clauseRef: 'IATF 8.5.2.1', question: 'Etichetta Odette/GTL con campo lotto, quantità e customer code leggibile?', severity: 'CRITICAL' },
-        { category: 'LABELING', clauseRef: 'IATF 8.5.2.1', question: 'Aztec code verificato da scanner EOL con tasso lettura >99,5%?', severity: 'CRITICAL' },
-        { category: 'LABELING', clauseRef: 'VDA 6.5 §5.3', question: "L'etichetta riporta clausole RoHS / REACH / conflict minerals quando applicabili?", severity: 'MAJOR' },
-        { category: 'TRACEABILITY', clauseRef: 'IATF 8.5.2.1', question: "Il mapping lotto→SN è disponibile nel sistema MES entro 30s dall'inserimento?", severity: 'MAJOR' },
-        { category: 'DOCUMENTATION', clauseRef: 'IATF 8.5.2.1', question: "DDT / packing-list include il riferimento all'ordine cliente?", severity: 'MINOR' },
-        { category: 'PACKAGING', clauseRef: 'VDA 6.5 §5.3', question: 'Riempimento contenitori conforme alla Layer Pattern (LP) definita?', severity: 'MINOR' },
-        { category: 'LABELING', clauseRef: 'VDA 6.5 §5.3', question: 'Barcode 2D resiste alla pulitura con alcool isopropilico 70%?', severity: 'MINOR' },
-        { category: 'DOCUMENTATION', clauseRef: 'IATF 8.5.2.1', question: 'Etichetta indica la versione del Control Plan corrente?', severity: 'MAJOR' },
-        { category: 'PACKAGING', clauseRef: 'VDA 6.5 §5.3', question: 'Imballo resiste al test di caduta 800mm senza danneggiare il pezzo?', severity: 'MAJOR' },
+        { category: 'PACKAGING', clauseRef: 'VDA 6.5 §5.3', question: 'Do primary/secondary packaging match the approved customer packaging sheet?', severity: 'MAJOR' },
+        { category: 'PACKAGING', clauseRef: 'VDA 6.5 §5.3', question: 'Are VDA-KLT containers clean (residue <50 mg/m²) before filling?', severity: 'MAJOR' },
+        { category: 'LABELING', clauseRef: 'IATF 8.5.2.1', question: 'Is the Odette/GTL label with lot, quantity and customer code legible?', severity: 'CRITICAL' },
+        { category: 'LABELING', clauseRef: 'IATF 8.5.2.1', question: 'Is the Aztec code verified by the EOL scanner with read rate >99.5%?', severity: 'CRITICAL' },
+        { category: 'LABELING', clauseRef: 'VDA 6.5 §5.3', question: 'Does the label include RoHS / REACH / conflict minerals statements where applicable?', severity: 'MAJOR' },
+        { category: 'TRACEABILITY', clauseRef: 'IATF 8.5.2.1', question: 'Is the lot→SN mapping available in the MES within 30s of entry?', severity: 'MAJOR' },
+        { category: 'DOCUMENTATION', clauseRef: 'IATF 8.5.2.1', question: 'Does the delivery note / packing list include the customer order reference?', severity: 'MINOR' },
+        { category: 'PACKAGING', clauseRef: 'VDA 6.5 §5.3', question: 'Is container fill consistent with the defined Layer Pattern (LP)?', severity: 'MINOR' },
+        { category: 'LABELING', clauseRef: 'VDA 6.5 §5.3', question: 'Does the 2D barcode survive cleaning with 70% isopropyl alcohol?', severity: 'MINOR' },
+        { category: 'DOCUMENTATION', clauseRef: 'IATF 8.5.2.1', question: 'Does the label show the current Control Plan version?', severity: 'MAJOR' },
+        { category: 'PACKAGING', clauseRef: 'VDA 6.5 §5.3', question: 'Does the packaging survive an 800mm drop test without damaging the part?', severity: 'MAJOR' },
       ],
     },
     {
       name: 'VDA 6.5 — Traceability & Supplier Conformance',
-      description: 'Template per tracciabilità end-to-end e conformità fornitori tier 1 e sub.',
-      locale: 'it',
+      description: 'Template for end-to-end traceability and conformance of tier 1 and sub-tier suppliers.',
+      locale: 'en',
       version: '1.2',
       items: [
-        { category: 'TRACEABILITY', clauseRef: 'IATF 8.5.2.1', question: 'La catena lotto fornitore → lotto produzione → SN campione è ricostruibile nel MES?', severity: 'CRITICAL' },
-        { category: 'TRACEABILITY', clauseRef: 'IATF 8.5.2.1', question: "I lotti di materiale critico hanno certificato 3.1 archiviato e accessibile per 15 anni?", severity: 'MAJOR' },
-        { category: 'DOCUMENTATION', clauseRef: 'IATF 8.3.3.1', question: 'PPAP fornitore è valido e nella versione corrente?', severity: 'MAJOR' },
-        { category: 'DOCUMENTATION', clauseRef: 'IATF 8.3.3.1', question: 'La matrice cambio fornitore (SCR) è aggiornata negli ultimi 12 mesi?', severity: 'MAJOR' },
-        { category: 'SAFETY', clauseRef: 'VDA 6.5 §6.1', question: "Classificazione safety-relevant caratteristiche ∎ / D è presente sul disegno?", severity: 'CRITICAL' },
-        { category: 'TRACEABILITY', clauseRef: 'IATF 8.5.2.1', question: 'Il timbro su pezzo di safety-relevant characteristic è visibile senza smontaggio?', severity: 'MAJOR' },
-        { category: 'MATERIAL', clauseRef: 'IATF 8.3.3.1', question: "L'etichetta materia prima in arrivo riporta produttore + lotto + data stampa?", severity: 'MAJOR' },
-        { category: 'DOCUMENTATION', clauseRef: 'IATF 8.3.3.1', question: 'Il work-instruction al punto di utilizzo è nella versione corrente?', severity: 'MAJOR' },
-        { category: 'TRACEABILITY', clauseRef: 'IATF 8.5.2.1', question: 'Recall simulation eseguito almeno 1x/anno e documentato?', severity: 'CRITICAL' },
-        { category: 'DOCUMENTATION', clauseRef: 'IATF 8.3.3.1', question: 'Control Plan fornitore allineato al nostro, firme di approvazione presenti?', severity: 'MAJOR' },
+        { category: 'TRACEABILITY', clauseRef: 'IATF 8.5.2.1', question: 'Can the supplier-lot → production-lot → sample-SN chain be reconstructed in the MES?', severity: 'CRITICAL' },
+        { category: 'TRACEABILITY', clauseRef: 'IATF 8.5.2.1', question: 'Do critical-material lots have a 3.1 certificate archived and retrievable for 15 years?', severity: 'MAJOR' },
+        { category: 'DOCUMENTATION', clauseRef: 'IATF 8.3.3.1', question: 'Is the supplier PPAP valid and on the current revision?', severity: 'MAJOR' },
+        { category: 'DOCUMENTATION', clauseRef: 'IATF 8.3.3.1', question: 'Is the supplier change request (SCR) matrix updated within the last 12 months?', severity: 'MAJOR' },
+        { category: 'SAFETY', clauseRef: 'VDA 6.5 §6.1', question: 'Is the safety-relevant characteristics classification ∎ / D shown on the drawing?', severity: 'CRITICAL' },
+        { category: 'TRACEABILITY', clauseRef: 'IATF 8.5.2.1', question: 'Is the safety-relevant characteristic stamp visible on the part without disassembly?', severity: 'MAJOR' },
+        { category: 'MATERIAL', clauseRef: 'IATF 8.3.3.1', question: 'Does the incoming raw-material label show producer + lot + print date?', severity: 'MAJOR' },
+        { category: 'DOCUMENTATION', clauseRef: 'IATF 8.3.3.1', question: 'Is the work instruction at point-of-use on the current revision?', severity: 'MAJOR' },
+        { category: 'TRACEABILITY', clauseRef: 'IATF 8.5.2.1', question: 'Is a recall simulation performed at least once per year and documented?', severity: 'CRITICAL' },
+        { category: 'DOCUMENTATION', clauseRef: 'IATF 8.3.3.1', question: 'Is the supplier Control Plan aligned with ours and signed off by both parties?', severity: 'MAJOR' },
       ],
     },
     {
       name: 'IATF 9.2.2.4 — Product Audit Core',
-      description: 'Audit di prodotto core secondo IATF 16949 clause 9.2.2.4.',
-      locale: 'it',
+      description: 'Core product audit per IATF 16949 clause 9.2.2.4.',
+      locale: 'en',
       version: '1.0',
       items: [
-        { category: 'DIMENSIONAL', clauseRef: 'IATF 9.2.2.4', question: 'Dimensioni fuori tolleranza <= 0 sui CC?', severity: 'CRITICAL' },
-        { category: 'FUNCTIONAL', clauseRef: 'IATF 9.2.2.4', question: 'Test funzionale al 100% sulla caratteristica safety?', severity: 'CRITICAL' },
-        { category: 'DOCUMENTATION', clauseRef: 'IATF 9.2.2.4', question: 'Sequenza di audit allineata al piano di controllo vigente?', severity: 'MAJOR' },
-        { category: 'DOCUMENTATION', clauseRef: 'IATF 9.2.2.4', question: 'Auditor qualificato VDA 6.5 o equivalente?', severity: 'MAJOR' },
-        { category: 'TRACEABILITY', clauseRef: 'IATF 9.2.2.4', question: "Evidenze archiviate in sistema WORM per almeno 15 anni dall'ultimo field service?", severity: 'CRITICAL' },
-        { category: 'SAFETY', clauseRef: 'IATF 9.2.2.4', question: "Valutazione sicurezza caratteristiche D/∎ conclusa e firmata?", severity: 'CRITICAL' },
-        { category: 'DOCUMENTATION', clauseRef: 'IATF 9.2.2.4', question: 'Rapporto di audit emesso entro 5 giorni lavorativi dalla chiusura?', severity: 'MAJOR' },
-        { category: 'DIMENSIONAL', clauseRef: 'IATF 9.2.2.4', question: 'Numerosità campione audit >= 5 pezzi per lotto?', severity: 'MAJOR' },
-        { category: 'FUNCTIONAL', clauseRef: 'IATF 9.2.2.4', question: "Nessuna deviazione aperta sul lotto oggetto dell'audit?", severity: 'MAJOR' },
-        { category: 'MATERIAL', clauseRef: 'IATF 9.2.2.4', question: 'Campione archiviato per retention >= 10 anni?', severity: 'MAJOR' },
+        { category: 'DIMENSIONAL', clauseRef: 'IATF 9.2.2.4', question: 'Out-of-tolerance dimensions <= 0 on the CCs?', severity: 'CRITICAL' },
+        { category: 'FUNCTIONAL', clauseRef: 'IATF 9.2.2.4', question: '100% functional test on the safety characteristic?', severity: 'CRITICAL' },
+        { category: 'DOCUMENTATION', clauseRef: 'IATF 9.2.2.4', question: 'Audit sequence aligned with the current control plan?', severity: 'MAJOR' },
+        { category: 'DOCUMENTATION', clauseRef: 'IATF 9.2.2.4', question: 'Auditor qualified to VDA 6.5 or equivalent?', severity: 'MAJOR' },
+        { category: 'TRACEABILITY', clauseRef: 'IATF 9.2.2.4', question: 'Are evidences archived in a WORM system for at least 15 years after last field service?', severity: 'CRITICAL' },
+        { category: 'SAFETY', clauseRef: 'IATF 9.2.2.4', question: 'Is the safety assessment for D/∎ characteristics complete and signed off?', severity: 'CRITICAL' },
+        { category: 'DOCUMENTATION', clauseRef: 'IATF 9.2.2.4', question: 'Is the audit report issued within 5 working days of closure?', severity: 'MAJOR' },
+        { category: 'DIMENSIONAL', clauseRef: 'IATF 9.2.2.4', question: 'Audit sample size >= 5 parts per lot?', severity: 'MAJOR' },
+        { category: 'FUNCTIONAL', clauseRef: 'IATF 9.2.2.4', question: 'No open deviations on the lot under audit?', severity: 'MAJOR' },
+        { category: 'MATERIAL', clauseRef: 'IATF 9.2.2.4', question: 'Sample retained for >= 10 years?', severity: 'MAJOR' },
       ],
     },
   ];
@@ -844,8 +844,8 @@ async function seedAuditPlansAndRuns(
             overallResult: overallResult,
             summary:
               status === 'DONE'
-                ? `Audit ${prog.name} su codice ${product.partNumber} completato. Risultato: ${overallResult}. Riscontri aperti: ${randInt(1, 4)}.`
-                : `Audit ${prog.name} in corso — verifica documentale conclusa, ispezione linea ${product.plantCode} in ${randInt(1, 5)}°/3° giorno.`,
+                ? `Audit ${prog.name} on part ${product.partNumber} completed. Result: ${overallResult}. Open findings: ${randInt(1, 4)}.`
+                : `Audit ${prog.name} in progress — documentation review complete, line inspection ${product.plantCode} on day ${randInt(1, 5)} of 3.`,
             clauseRefs: JSON.stringify(scope.clauseRefs),
             riskScore: randInt(10, 85),
           },
@@ -876,7 +876,7 @@ async function seedAuditPlansAndRuns(
             severity: src.severity,
             expectedAnswer: 'OK',
             response,
-            responseNote: response === 'NOK' ? `Deviazione rilevata su ${src.category.toLowerCase()} — vedi evidenza foto.` : null,
+            responseNote: response === 'NOK' ? `Deviation detected on ${src.category.toLowerCase()} — see photo evidence.` : null,
             evidenceIds: '[]',
             scoredAt: response ? completedAt ?? startedAt : null,
           };
@@ -925,32 +925,32 @@ async function seedFindingsAndNcs(runs: SeedRun[], users: SeedUser[]): Promise<{
 
   const findingsTitlesByClass: Record<string, Array<{ title: string; desc: string; clause: string }>> = {
     A: [
-      { title: 'Mancanza firma QM sul Control Plan vigente', desc: 'Il piano di controllo del codice in audit non riporta firma di approvazione Quality Manager. Scostamento critico dai requisiti IATF.', clause: 'IATF 8.3.3.1' },
-      { title: 'Caratteristica safety D fuori tolleranza', desc: 'Sul campione #3 la caratteristica D relativa alla coppia di serraggio risulta 34 Nm a fronte di specifica 40±2 Nm. Blocco immediato del lotto.', clause: 'VDA 6.5 §5.1' },
-      { title: 'Aztec code illeggibile su 3 pezzi su 5', desc: 'Scansione EOL fallisce su 60% del campione audit per contaminazione inchiostro. Rischio perdita tracciabilità lotto.', clause: 'IATF 8.5.2.1' },
-      { title: 'Materiale da fornitore non qualificato', desc: 'Lotto materiale primario 0421-MM proveniente da fornitore non presente in ASL 2026. Violazione processo SCR.', clause: 'IATF 8.3.3.1' },
-      { title: 'Recall simulation non eseguita nei 12 mesi', desc: 'Ultima simulazione di richiamo risalente a 14 mesi fa. Non conformità critica su processo tracciabilità.', clause: 'IATF 8.5.2.1' },
-      { title: 'Audit package non firmato digitalmente', desc: "Il report dell'audit precedente non presenta firma digitale del lead auditor entro 5 giorni come richiesto da CSR.", clause: 'IATF 9.2.2.4' },
+      { title: 'Missing QM signature on current Control Plan', desc: 'The control plan for the part under audit is missing the Quality Manager approval signature. Critical deviation from IATF requirements.', clause: 'IATF 8.3.3.1' },
+      { title: 'Safety D characteristic out of tolerance', desc: 'On sample #3 the D characteristic for tightening torque measures 34 Nm against a 40±2 Nm specification. Immediate lot hold.', clause: 'VDA 6.5 §5.1' },
+      { title: 'Aztec code unreadable on 3 of 5 parts', desc: 'EOL scan fails on 60% of the audit sample due to ink contamination. Risk of losing lot traceability.', clause: 'IATF 8.5.2.1' },
+      { title: 'Material from a non-qualified supplier', desc: 'Primary material lot 0421-MM sourced from a supplier not on the 2026 ASL. Breach of the SCR process.', clause: 'IATF 8.3.3.1' },
+      { title: 'Recall simulation not performed in the last 12 months', desc: 'Last recall simulation dates back 14 months. Critical non-conformity on the traceability process.', clause: 'IATF 8.5.2.1' },
+      { title: 'Audit package not digitally signed', desc: 'The previous audit report lacks the lead auditor digital signature within 5 days as required by the CSR.', clause: 'IATF 9.2.2.4' },
     ],
     B: [
-      { title: 'Tolleranza dimensionale sforata su 1 dei 5 CC', desc: 'Sul diametro interno la misura è 12.03 mm a fronte di 12.00±0.02 mm. Solo su un pezzo del campione.', clause: 'VDA 6.5 §5.1' },
-      { title: 'Documento istruzione di lavoro obsoleto al punto di utilizzo', desc: 'La postazione di assemblaggio mostra WI v2.1, mentre la versione vigente in DMS è v2.3. Scostamento rispetto alla release corrente.', clause: 'IATF 8.3.3.1' },
-      { title: 'Strumento di misura oltre la data di calibrazione', desc: "Calibro digitale SN 4481-B risulta calibrato 14 mesi fa a fronte di ciclo annuale. Misure del giorno da rivalidare.", clause: 'IATF 8.3.3.1' },
-      { title: 'Imballaggio non conforme al fornitore da 12 mesi', desc: "Uso di imballo legacy invece del VDA-KLT prescritto da cliente dal settembre scorso.", clause: 'VDA 6.5 §5.3' },
-      { title: 'PPAP fornitore scaduto senza richiesta di rinnovo', desc: 'PPAP 2023 del sub-fornitore non ancora sottomesso per il 2026. Richiesta formale al SQ manager.', clause: 'IATF 8.3.3.1' },
-      { title: 'Etichetta priva della versione del Control Plan', desc: "Etichetta Odette non riporta il numero di revisione del CP applicato. Tracciabilità revisione carente.", clause: 'IATF 8.5.2.1' },
-      { title: 'Drift SPC osservato nelle ultime 200 misure', desc: 'Shift di +0.008 mm sulla dimensione critica nelle ultime 48h. Indice Cpk sceso da 1.55 a 1.12.', clause: 'IATF 8.3.3.1' },
-      { title: 'Training operatore scaduto per ruolo safety-critical', desc: 'Tre operatori del turno A hanno training safety non rinnovato da oltre 18 mesi.', clause: 'VDA 6.5 §6.1' },
+      { title: 'Dimensional tolerance exceeded on 1 of 5 CCs', desc: 'Inner diameter measurement is 12.03 mm against 12.00±0.02 mm. Single part within the sample.', clause: 'VDA 6.5 §5.1' },
+      { title: 'Obsolete work instruction at point of use', desc: 'The assembly station displays WI v2.1, while the current DMS revision is v2.3. Deviation from the released revision.', clause: 'IATF 8.3.3.1' },
+      { title: 'Measurement instrument past calibration date', desc: 'Digital caliper SN 4481-B was last calibrated 14 months ago against an annual cycle. Today’s measurements need revalidation.', clause: 'IATF 8.3.3.1' },
+      { title: 'Non-compliant packaging used by supplier for 12 months', desc: 'Legacy packaging used instead of the customer-mandated VDA-KLT since last September.', clause: 'VDA 6.5 §5.3' },
+      { title: 'Supplier PPAP expired without renewal request', desc: '2023 PPAP from the sub-supplier not yet resubmitted for 2026. Formal request raised to the SQ manager.', clause: 'IATF 8.3.3.1' },
+      { title: 'Label missing the Control Plan version', desc: 'Odette label does not show the applied CP revision. Revision traceability is incomplete.', clause: 'IATF 8.5.2.1' },
+      { title: 'SPC drift observed across the last 200 measurements', desc: '+0.008 mm shift on the critical dimension over the last 48h. Cpk dropped from 1.55 to 1.12.', clause: 'IATF 8.3.3.1' },
+      { title: 'Operator training expired for safety-critical role', desc: 'Three operators on shift A have safety training not renewed for over 18 months.', clause: 'VDA 6.5 §6.1' },
     ],
     C: [
-      { title: 'Etichetta imballo manca versione Control Plan', desc: 'Campo version manca sullo shipping label; richiesta aggiunta nel prossimo ciclo di stampa.', clause: 'IATF 8.5.2.1' },
-      { title: 'Colore marker lotto inconsistente con standard', desc: 'Inchiostro marking blu invece del nero come da SOP. Non impatta leggibilità.', clause: 'IATF 8.5.2.1' },
-      { title: 'Layer pattern imballo invertito', desc: 'Disposizione layer 4/5 invertita rispetto al packaging sheet. Nessun danno al pezzo riscontrato.', clause: 'VDA 6.5 §5.3' },
-      { title: 'Numerazione campione non sequenziale', desc: 'I pezzi audit risultano numerati S1-S3-S2-S4-S5 invece che 1..5 sequenziale. Gestione interna.', clause: 'IATF 9.2.2.4' },
-      { title: 'Release documento mancante firma controfirma QA', desc: 'Piano di controllo approvato solo dal PM, manca firma QA come previsto dal workflow.', clause: 'IATF 8.3.3.1' },
-      { title: 'Data revisione su master sample non aggiornata', desc: 'Tag su golden sample riporta data di verifica vecchia di 13 mesi.', clause: 'IATF 8.3.3.1' },
-      { title: 'Illuminazione postazione audit sotto 750 lux', desc: 'Misurata 620 lux a fronte di requisito interno >= 750 lux. Richiesta integrazione luce.', clause: 'VDA 6.5 §6.1' },
-      { title: 'SOP formattazione non aggiornata al template 2025', desc: 'Documento contenutisticamente corretto ma non nel layout corporate 2025.', clause: 'IATF 8.3.3.1' },
+      { title: 'Packaging label missing Control Plan version', desc: 'Version field missing on the shipping label; addition requested in the next print cycle.', clause: 'IATF 8.5.2.1' },
+      { title: 'Lot marker colour inconsistent with the standard', desc: 'Blue marking ink used instead of black per SOP. No impact on legibility.', clause: 'IATF 8.5.2.1' },
+      { title: 'Packaging layer pattern inverted', desc: 'Layers 4/5 swapped against the packaging sheet. No damage to the part observed.', clause: 'VDA 6.5 §5.3' },
+      { title: 'Sample numbering not sequential', desc: 'Audit parts numbered S1-S3-S2-S4-S5 instead of sequential 1..5. Internal handling.', clause: 'IATF 9.2.2.4' },
+      { title: 'Document release missing QA countersignature', desc: 'Control plan approved only by the PM, missing the QA signature required by the workflow.', clause: 'IATF 8.3.3.1' },
+      { title: 'Master sample revision date not updated', desc: 'Tag on the golden sample shows a verification date 13 months old.', clause: 'IATF 8.3.3.1' },
+      { title: 'Audit station lighting below 750 lux', desc: 'Measured 620 lux against an internal requirement of >= 750 lux. Additional lighting requested.', clause: 'VDA 6.5 §6.1' },
+      { title: 'SOP formatting not updated to the 2025 template', desc: 'Content is correct but layout does not match the 2025 corporate template.', clause: 'IATF 8.3.3.1' },
     ],
   };
 
@@ -1006,11 +1006,11 @@ async function seedFindingsAndNcs(runs: SeedRun[], users: SeedUser[]): Promise<{
             classification: cls,
             escalated: cls === 'A',
             escalatedAt: cls === 'A' ? daysAgo(randInt(1, 60)) : null,
-            escalationNote: cls === 'A' ? 'Escalation automatica via CSR OEM — notifica a Quality Director.' : null,
+            escalationNote: cls === 'A' ? 'Automatic escalation via OEM CSR — Quality Director notified.' : null,
             status: ncStatus,
             containment:
               ncStatus === 'CLOSED' || ncStatus === 'VERIFICATION' || ncStatus === 'CAPA' || ncStatus === 'RCA'
-                ? 'Lotto bloccato in magazzino HOLD; segregazione 100% con cartellino rosso; comunicazione al cliente entro 24h.'
+                ? 'Lot placed on HOLD in the warehouse; 100% segregation with red tag; customer notified within 24h.'
                 : null,
             linkedLotIds: '[]',
           },
@@ -1041,14 +1041,14 @@ async function seedFindingsAndNcs(runs: SeedRun[], users: SeedUser[]): Promise<{
 
   // Now batch the 8D steps via createMany
   const stepDefs: Array<{ key: string; title: string; desc: string }> = [
-    { key: 'D1', title: 'Team 8D costituito', desc: 'Formazione del team multidisciplinare con Q, production, SQ, engineering, SQ supplier.' },
-    { key: 'D2', title: 'Descrizione problema', desc: 'Definizione del problema secondo 5W + 2H con evidenza fotografica e quantificazione impatto.' },
-    { key: 'D3', title: 'Azioni di contenimento', desc: 'Blocco lotti sospetti, segregazione, controllo 100% sulle risorse in campo.' },
-    { key: 'D4', title: 'Causa radice', desc: '5-Why e Ishikawa condotte con il team; root-cause approvata dal QM.' },
-    { key: 'D5', title: 'Azioni correttive scelte', desc: 'Selezionate azioni correttive con priorità risk-based e validazione CTQ.' },
-    { key: 'D6', title: 'Implementazione azioni', desc: 'Azioni correttive implementate in produzione con training operatori e update SOP.' },
-    { key: 'D7', title: 'Prevenzione ricorrenza', desc: 'Aggiornamento PFMEA/Control Plan, lessons-learned condivise tra siti gemelli.' },
-    { key: 'D8', title: 'Riconoscimento team', desc: 'Chiusura formale; riconoscimento team con lettera del Quality Director.' },
+    { key: 'D1', title: '8D team formed', desc: 'Cross-functional team set up with Quality, production, SQ, engineering and supplier SQ.' },
+    { key: 'D2', title: 'Problem description', desc: 'Problem defined per 5W + 2H with photo evidence and quantified impact.' },
+    { key: 'D3', title: 'Containment actions', desc: 'Suspect lots placed on hold, segregation enforced, 100% inspection on field-deployed material.' },
+    { key: 'D4', title: 'Root cause', desc: '5-Why and Ishikawa run with the team; root cause approved by the QM.' },
+    { key: 'D5', title: 'Selected corrective actions', desc: 'Corrective actions chosen with risk-based prioritisation and CTQ validation.' },
+    { key: 'D6', title: 'Action implementation', desc: 'Corrective actions implemented in production with operator training and SOP update.' },
+    { key: 'D7', title: 'Recurrence prevention', desc: 'PFMEA/Control Plan updated, lessons learned shared with sister sites.' },
+    { key: 'D8', title: 'Team recognition', desc: 'Formal closure; team recognition via letter from the Quality Director.' },
   ];
 
   // We spread step ownership across users as a proxy for handover.
@@ -1143,7 +1143,7 @@ async function seedDocuments(
   for (const p of products) {
     docs.push({
       type: 'CONTROL_PLAN',
-      title: `Piano di controllo — ${p.partNumber}`,
+      title: `Control Plan — ${p.partNumber}`,
       reference: `CP-${p.partNumber}-v3.${randInt(0, 3)}`,
       version: `3.${randInt(0, 3)}`,
       effectiveFrom: daysAgo(randInt(30, 600)),
@@ -1168,7 +1168,7 @@ async function seedDocuments(
     const p = pick(products);
     docs.push({
       type: 'WORK_INSTRUCTION',
-      title: `Istruzione di lavoro — ${p.partNumber} — Step ${randInt(10, 90)}`,
+      title: `Work Instruction — ${p.partNumber} — Step ${randInt(10, 90)}`,
       reference: `WI-${p.partNumber}-S${i}-v${randInt(1, 3)}.${randInt(0, 5)}`,
       version: `${randInt(1, 3)}.${randInt(0, 5)}`,
       effectiveFrom: daysAgo(randInt(30, 720)),
@@ -1182,7 +1182,7 @@ async function seedDocuments(
   completedRuns.forEach((r, idx) => {
     docs.push({
       type: 'AUDIT_REPORT',
-      title: `Report di Audit — Run ${r.id.slice(-6)}`,
+      title: `Audit Report — Run ${r.id.slice(-6)}`,
       reference: `AR-2026-${String(idx + 1).padStart(4, '0')}`,
       version: '1.0',
       effectiveFrom: r.completedAt ?? daysAgo(randInt(5, 90)),
@@ -1195,7 +1195,7 @@ async function seedDocuments(
   suppliers.slice(0, 10).forEach((s, idx) => {
     docs.push({
       type: 'SUPPLIER_CERT',
-      title: `Certificato di conformità — ${s.name}`,
+      title: `Certificate of conformance — ${s.name}`,
       reference: `SC-${s.code}-IATF-2026-${String(idx + 1).padStart(3, '0')}`,
       version: '1.0',
       effectiveFrom: daysAgo(randInt(90, 400)),
@@ -1223,7 +1223,7 @@ async function seedDocuments(
     const p = pick(products);
     docs.push({
       type: i % 2 === 0 ? 'PFMEA' : 'STANDARD',
-      title: i % 2 === 0 ? `PFMEA — ${p.family} ${p.partNumber}` : `Specifica tecnica — ${p.family} ${p.partNumber}`,
+      title: i % 2 === 0 ? `PFMEA — ${p.family} ${p.partNumber}` : `Technical specification — ${p.family} ${p.partNumber}`,
       reference: `${i % 2 === 0 ? 'PFMEA' : 'SPEC'}-${p.partNumber}-v${randInt(1, 4)}.${randInt(0, 5)}`,
       version: `${randInt(1, 4)}.${randInt(0, 5)}`,
       effectiveFrom: daysAgo(randInt(90, 700)),
@@ -1236,7 +1236,7 @@ async function seedDocuments(
   for (let i = 0; i < 5; i++) {
     docs.push({
       type: 'SOP',
-      title: `SOP — Processo di audit ${pick(['prodotto', 'processo', 'sistema'] as const)} ${i + 1}`,
+      title: `SOP — ${pick(['Product', 'Process', 'System'] as const)} audit procedure ${i + 1}`,
       reference: `SOP-QUAL-${String(i + 1).padStart(3, '0')}-v${randInt(1, 3)}`,
       version: `${randInt(1, 3)}.0`,
       effectiveFrom: daysAgo(randInt(200, 1200)),
@@ -1285,16 +1285,16 @@ async function seedDocuments(
 
 async function seedDocumentChunks(docs: SeedDocument[]): Promise<number> {
   const chunkSamples: Array<(ref: string, seq: number) => string> = [
-    (ref, seq) => `Per garantire la tracciabilità lotto/batch ai sensi della clausola IATF 8.5.2.1, ogni pezzo campione riferito al documento ${ref} deve essere registrato con numero di lotto, stazione di prova e timestamp. Questa sezione ${seq} descrive la procedura applicabile al processo di release.`,
-    (ref, seq) => `Il presente Control Plan ${ref} definisce, per ciascuna caratteristica critica (CC) e di sicurezza (D), il metodo di controllo, lo strumento calibrato e la frequenza di campionamento richiesta dalla VDA 6.5 §5.1. Punto ${seq}.`,
-    (ref, seq) => `La Process FMEA collegata a ${ref} identifica un RPN residuo massimo ammissibile di 100. I modi di guasto con gravità 9 o 10 comportano sempre controllo 100%. Riferimento IATF 8.3.3.1, paragrafo ${seq}.`,
-    (ref, seq) => `La CSR del cliente definita nel documento ${ref} stabilisce che ogni audit di prodotto deve essere condotto da un Lead Auditor qualificato VDA 6.5, con escalation entro 24 ore per classificazioni A/B. Sezione ${seq}.`,
-    (ref, seq) => `Work Instruction ${ref}: l'operatore esegue la verifica visiva del codice lotto utilizzando lo scanner Aztec con tasso di lettura minimo 99.5%. Qualsiasi deviazione triggera il workflow di contenimento. Step ${seq}.`,
-    (ref, seq) => `Il Report di Audit ${ref} evidenzia ${randInt(1, 4)} non conformità aperte al momento della chiusura. Di queste, la più severa è classificata di classe B ai sensi IATF 9.2.2.4. Rilievo ${seq}.`,
-    (ref, seq) => `Certificato di conformità ${ref} attesta che il fornitore opera un sistema qualità IATF 16949 valido fino al ${(new Date().getUTCFullYear() + 2).toString()}. Include audit plan e lista caratteristiche safety. Clausola ${seq}.`,
-    (ref, seq) => `SOP ${ref} definisce il flusso di lavoro dall'apertura della non conformità fino alla verifica di efficacia D6 del ciclo 8D, con cadenza settimanale di review. Passo ${seq}.`,
-    (ref, seq) => `Il paragrafo ${seq} del documento ${ref} ricorda che tutte le evidenze fotografiche sono archiviate su storage WORM per un minimo di 15 anni, in conformità con VDA 6.5 §5.2.`,
-    (ref, seq) => `Specifica tecnica ${ref}, articolo ${seq}: le tolleranze dimensionali si intendono cumulative, l'assialità massima è ±0.02 mm sul diametro nominale; controllo tramite CMM qualificata.`,
+    (ref, seq) => `To guarantee lot/batch traceability per IATF clause 8.5.2.1, every sample part referenced by document ${ref} must be recorded with lot number, test station and timestamp. Section ${seq} describes the procedure applicable to the release process.`,
+    (ref, seq) => `Control Plan ${ref} defines, for each critical characteristic (CC) and safety characteristic (D), the control method, the calibrated instrument and the sampling frequency required by VDA 6.5 §5.1. Item ${seq}.`,
+    (ref, seq) => `The Process FMEA linked to ${ref} sets a maximum admissible residual RPN of 100. Failure modes with severity 9 or 10 always require 100% inspection. Reference IATF 8.3.3.1, paragraph ${seq}.`,
+    (ref, seq) => `The customer CSR defined in document ${ref} states that every product audit must be conducted by a Lead Auditor qualified to VDA 6.5, with 24-hour escalation for class A/B classifications. Section ${seq}.`,
+    (ref, seq) => `Work Instruction ${ref}: the operator performs the visual check of the lot code using the Aztec scanner with a minimum read rate of 99.5%. Any deviation triggers the containment workflow. Step ${seq}.`,
+    (ref, seq) => `Audit Report ${ref} highlights ${randInt(1, 4)} non-conformities open at closure. Of these, the most severe is class B per IATF 9.2.2.4. Finding ${seq}.`,
+    (ref, seq) => `Certificate of conformance ${ref} attests that the supplier operates an IATF 16949 quality system valid until ${(new Date().getUTCFullYear() + 2).toString()}. Includes audit plan and safety characteristics list. Clause ${seq}.`,
+    (ref, seq) => `SOP ${ref} defines the workflow from opening of the non-conformity through D6 effectiveness verification of the 8D cycle, with a weekly review cadence. Step ${seq}.`,
+    (ref, seq) => `Paragraph ${seq} of document ${ref} reminds that all photo evidence is archived in WORM storage for a minimum of 15 years, in compliance with VDA 6.5 §5.2.`,
+    (ref, seq) => `Technical specification ${ref}, item ${seq}: dimensional tolerances are cumulative, maximum runout is ±0.02 mm on the nominal diameter; control via qualified CMM.`,
   ];
 
   const rows: Array<{
@@ -1319,7 +1319,7 @@ async function seedDocumentChunks(docs: SeedDocument[]): Promise<number> {
         tokens: Math.max(35, Math.floor(text.length / 4)),
         pageFrom: i,
         pageTo: i,
-        headingPath: `${d.type} > Sezione ${i}`,
+        headingPath: `${d.type} > Section ${i}`,
         embedding: fakeEmbedding(text),
       });
     }
@@ -1353,7 +1353,7 @@ async function seedEvidence(findings: SeedFinding[], ncs: SeedNc[]): Promise<num
       const ext = kind === 'IMAGE' ? 'jpg' : kind === 'PDF' ? 'pdf' : 'csv';
       rows.push({
         kind,
-        label: `Evidenza rilievo ${f.id.slice(-6)} — #${i + 1}`,
+        label: `Finding ${f.id.slice(-6)} evidence — #${i + 1}`,
         path: `/storage/evidence/finding/${f.id}/${counter}.${ext}`,
         sha256: shortHash(`${f.id}-${counter}`, 40),
         worm: f.status === 'CLOSED',
@@ -1365,7 +1365,7 @@ async function seedEvidence(findings: SeedFinding[], ncs: SeedNc[]): Promise<num
     counter += 1;
     rows.push({
       kind: 'PDF',
-      label: `8D ${nc.ncNumber} — Evidenza contenimento`,
+      label: `8D ${nc.ncNumber} — Containment evidence`,
       path: `/storage/evidence/nc/${nc.id}/${counter}.pdf`,
       sha256: shortHash(`${nc.id}-${counter}`, 40),
       worm: nc.status === 'CLOSED',
@@ -1842,9 +1842,9 @@ async function seedAiSuggestions(
       subjectType: 'Finding',
       subjectId: f.id,
       payload: JSON.stringify({ suggested: f.classification, score: Number((0.7 + rand() * 0.28).toFixed(2)) }),
-      citations: JSON.stringify([{ documentId: pick(docs).id, quote: 'Classificazione per severità come da IATF 9.2.2.4', pageFrom: randInt(1, 12), pageTo: randInt(1, 12) }]),
+      citations: JSON.stringify([{ documentId: pick(docs).id, quote: 'Severity classification per IATF 9.2.2.4', pageFrom: randInt(1, 12), pageTo: randInt(1, 12) }]),
       confidence: Number((0.65 + rand() * 0.33).toFixed(2)),
-      rationale: `Il rilievo evidenzia sintomi tipici della classe ${f.classification}: severità ${f.classification === 'A' ? 'critica' : f.classification === 'B' ? 'maggiore' : 'minore'} e occorrenza ricorrente nel bucket lotto.`,
+      rationale: `The finding shows symptoms typical of class ${f.classification}: ${f.classification === 'A' ? 'critical' : f.classification === 'B' ? 'major' : 'minor'} severity with recurring occurrence in the lot bucket.`,
       reviewedById: reviewed ? pick(reviewers).id : null,
       reviewedAt: reviewed ? daysAgo(randInt(1, 45)) : null,
       accepted: reviewed ? rand() < 0.82 : null,
@@ -1859,13 +1859,13 @@ async function seedAiSuggestions(
       subjectType: 'Nonconformity',
       subjectId: nc.id,
       payload: JSON.stringify({ candidates: [
-        'Drift di processo sul serraggio dinamometrico per usura punta attrezzaggio',
-        'Carico batterico residuo su superficie da ciclo lavaggio parziale',
-        'Calibrazione scaduta dello strumento di misura critico',
+        'Process drift on torque tightening due to wear on the tooling tip',
+        'Residual surface contamination from a partial wash cycle',
+        'Expired calibration on the critical measurement instrument',
       ] }),
-      citations: JSON.stringify([{ documentId: pick(docs).id, quote: 'Shift SPC nelle ultime 48h', pageFrom: 3, pageTo: 5 }]),
+      citations: JSON.stringify([{ documentId: pick(docs).id, quote: 'SPC shift over the last 48h', pageFrom: 3, pageTo: 5 }]),
       confidence: Number((0.58 + rand() * 0.35).toFixed(2)),
-      rationale: 'Analisi incrociata SPC + dati di calibrazione indica drift lineare nell\'ultimo turno di produzione.',
+      rationale: 'Cross-analysis of SPC and calibration data indicates a linear drift during the last production shift.',
       reviewedById: reviewed ? pick(reviewers).id : null,
       reviewedAt: reviewed ? daysAgo(randInt(1, 30)) : null,
       accepted: reviewed ? rand() < 0.72 : null,
@@ -1878,10 +1878,10 @@ async function seedAiSuggestions(
       kind: 'CAPA_DRAFT',
       subjectType: 'Nonconformity',
       subjectId: nc.id,
-      payload: JSON.stringify({ steps: ['D1: costituire team', 'D2: descrivere problema', 'D3: contenimento: blocco lotto', 'D4: RCA con 5-Why', 'D5: corrective action plan'] }),
+      payload: JSON.stringify({ steps: ['D1: form team', 'D2: describe problem', 'D3: containment: lot hold', 'D4: RCA with 5-Why', 'D5: corrective action plan'] }),
       citations: JSON.stringify([]),
       confidence: Number((0.6 + rand() * 0.3).toFixed(2)),
-      rationale: 'Draft 8D proposto sulla base del pattern ricorrente su famiglia prodotto.',
+      rationale: 'Draft 8D proposed based on the recurring pattern observed on the product family.',
       reviewedById: null,
       reviewedAt: null,
       accepted: null,
@@ -1895,9 +1895,9 @@ async function seedAiSuggestions(
       subjectType: 'AuditProgram',
       subjectId: r.id,
       payload: JSON.stringify({ metric: 'Cpk', last: 1.05, target: 1.33, shiftBucket: 'T3' }),
-      citations: JSON.stringify([{ documentId: pick(docs).id, quote: 'Cpk minimo 1.33', pageFrom: 2, pageTo: 2 }]),
+      citations: JSON.stringify([{ documentId: pick(docs).id, quote: 'Minimum Cpk 1.33', pageFrom: 2, pageTo: 2 }]),
       confidence: Number((0.73 + rand() * 0.25).toFixed(2)),
-      rationale: 'Il Cpk scende sotto target nelle ultime 3 sessioni di misura — segnalare review processo.',
+      rationale: 'Cpk drops below target across the last 3 measurement sessions — flag a process review.',
       reviewedById: null,
       reviewedAt: null,
       accepted: null,
@@ -1910,14 +1910,14 @@ async function seedAiSuggestions(
 
 async function seedCsrGaps(csrs: SeedCsr[], programs: SeedProgram[]): Promise<number> {
   const defs: Array<{ csrIdx: number; programIdx: number; requirement: string; severity: string; status: string; notes: string }> = [
-    { csrIdx: 0, programIdx: 0, requirement: 'Control Plan firmato entro 5 gg dalla release PPAP', severity: 'MAJOR', status: 'OPEN', notes: 'Due codici VW senza firma QM sul CP vigente.' },
-    { csrIdx: 1, programIdx: 0, requirement: 'Escalation entro 24h per classe A/B', severity: 'CRITICAL', status: 'OPEN', notes: 'Tre casi storici con escalation oltre 36h nell\'ultimo trimestre.' },
-    { csrIdx: 3, programIdx: 1, requirement: 'Audit semestrale su famiglia BRAKE_CALIPER', severity: 'MAJOR', status: 'OPEN', notes: 'Ultimo audit BMW 9 mesi fa, fuori finestra CSR.' },
-    { csrIdx: 5, programIdx: 2, requirement: 'QDX data exchange mensile Mercedes-Benz', severity: 'MAJOR', status: 'RESOLVED', notes: 'Integrazione QDX ripristinata dal 01/03.' },
-    { csrIdx: 7, programIdx: 3, requirement: 'Allradaudit eseguito per tutti i codici quattro', severity: 'MAJOR', status: 'OPEN', notes: 'Un codice non auditato nel 2026.' },
-    { csrIdx: 9, programIdx: 4, requirement: 'Risk scoring aggiornato per ogni audit Porsche', severity: 'MAJOR', status: 'OPEN', notes: 'Due programmi con risk score non ricalcolato da 90 gg.' },
-    { csrIdx: 11, programIdx: 5, requirement: 'CSL-IVP annuale Stellantis', severity: 'MAJOR', status: 'RISK_ACCEPTED', notes: 'Slittamento concordato a Q3 2026.' },
-    { csrIdx: 2, programIdx: 6, requirement: 'Label Aztec tasso di lettura >99.5%', severity: 'CRITICAL', status: 'OPEN', notes: 'Reading rate 98.2% sul turno notte.' },
+    { csrIdx: 0, programIdx: 0, requirement: 'Control Plan signed within 5 days of PPAP release', severity: 'MAJOR', status: 'OPEN', notes: 'Two VW parts without QM signature on the current CP.' },
+    { csrIdx: 1, programIdx: 0, requirement: 'Escalation within 24h for class A/B', severity: 'CRITICAL', status: 'OPEN', notes: 'Three historical cases escalated beyond 36h in the last quarter.' },
+    { csrIdx: 3, programIdx: 1, requirement: 'Six-month audit on the BRAKE_CALIPER family', severity: 'MAJOR', status: 'OPEN', notes: 'Last BMW audit 9 months ago, outside the CSR window.' },
+    { csrIdx: 5, programIdx: 2, requirement: 'Monthly QDX data exchange with Mercedes-Benz', severity: 'MAJOR', status: 'RESOLVED', notes: 'QDX integration restored as of 01/03.' },
+    { csrIdx: 7, programIdx: 3, requirement: 'Allradaudit executed on all quattro parts', severity: 'MAJOR', status: 'OPEN', notes: 'One part not audited in 2026.' },
+    { csrIdx: 9, programIdx: 4, requirement: 'Risk scoring refreshed for every Porsche audit', severity: 'MAJOR', status: 'OPEN', notes: 'Two programs with risk score not recomputed for 90 days.' },
+    { csrIdx: 11, programIdx: 5, requirement: 'Annual Stellantis CSL-IVP', severity: 'MAJOR', status: 'RISK_ACCEPTED', notes: 'Slip to Q3 2026 agreed with the customer.' },
+    { csrIdx: 2, programIdx: 6, requirement: 'Aztec label read rate >99.5%', severity: 'CRITICAL', status: 'OPEN', notes: 'Reading rate 98.2% on the night shift.' },
   ];
 
   const rows = defs

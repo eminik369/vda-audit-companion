@@ -1,6 +1,7 @@
 import 'server-only';
 
 import { prisma } from '@/lib/db';
+import type { Locale } from '@/lib/enums';
 
 import { clamp, simulateDelay, safeJsonParse } from './shared';
 
@@ -28,9 +29,49 @@ export interface GapAnalyzeCSRResult {
 interface GapAnalyzeCSRInput {
   csrId?: string;
   programId?: string;
+  locale?: Locale;
 }
 
 const NOW = () => new Date();
+
+const COPY = {
+  it: {
+    csrSubject: (csrId: string) => `CSR ${csrId}`,
+    programSubject: (name: string) => `Programma ${name}`,
+    cpExpected: 'Control Plan ancorato per ogni prodotto in serie',
+    cpActual: (n: number) =>
+      `${n} prodotti in serie senza link al Control Plan`,
+    auditExpected: (months: number) => `Audit ogni ${months} mesi`,
+    auditActual: (n: number) => `${n} audit run in ritardo`,
+    outdatedExpected: 'CSR rivista negli ultimi 24 mesi',
+    outdatedActual: (date: string) => `effectiveFrom ${date}`,
+    evidenceExpected: 'Evidence Pack generato per ogni run riportata',
+    evidenceActual: (n: number) =>
+      `${n} run riportate senza pacchetto firmato`,
+    tisaxExpected: 'Tutti i fornitori in TISAX ACTIVE',
+    tisaxActual: (n: number) =>
+      `${n} fornitori in scadenza o scaduti`,
+    storedFallback: 'gap rilevato',
+  },
+  en: {
+    csrSubject: (csrId: string) => `CSR ${csrId}`,
+    programSubject: (name: string) => `Program ${name}`,
+    cpExpected: 'Control Plan anchored for every serial product',
+    cpActual: (n: number) =>
+      `${n} serial products without Control Plan link`,
+    auditExpected: (months: number) => `Audit every ${months} months`,
+    auditActual: (n: number) => `${n} overdue audit runs`,
+    outdatedExpected: 'CSR reviewed within last 24 months',
+    outdatedActual: (date: string) => `effectiveFrom ${date}`,
+    evidenceExpected: 'Evidence Pack generated for every reported run',
+    evidenceActual: (n: number) =>
+      `${n} reported runs without a signed package`,
+    tisaxExpected: 'All suppliers TISAX ACTIVE',
+    tisaxActual: (n: number) =>
+      `${n} suppliers expiring or expired`,
+    storedFallback: 'gap detected',
+  },
+} as const;
 
 export async function gapAnalyzeCSR(
   input: GapAnalyzeCSRInput,
@@ -41,6 +82,8 @@ export async function gapAnalyzeCSR(
     900,
   );
 
+  const locale: Locale = input.locale ?? 'it';
+  const t = COPY[locale];
   const gaps: CsrGapItem[] = [];
 
   const programs = input.programId
@@ -81,9 +124,9 @@ export async function gapAnalyzeCSR(
       if (productsWithoutCp > 0) {
         gaps.push({
           type: 'MISSING_CONTROL_PLAN_ENTRY',
-          subject: `CSR ${csr.csrId}`,
-          expected: 'Control Plan anchored for every serial product',
-          actual: `${productsWithoutCp} serial products without Control Plan link`,
+          subject: t.csrSubject(csr.csrId),
+          expected: t.cpExpected,
+          actual: t.cpActual(productsWithoutCp),
           severity: 'HIGH',
           clauseRef: primaryClause,
         });
@@ -110,9 +153,9 @@ export async function gapAnalyzeCSR(
     if (lateRuns > 0) {
       gaps.push({
         type: 'MISSING_AUDIT_FREQUENCY',
-        subject: `CSR ${csr.csrId}`,
-        expected: `Audit every ${csr.auditFrequencyMonths} months`,
-        actual: `${lateRuns} overdue audit runs`,
+        subject: t.csrSubject(csr.csrId),
+        expected: t.auditExpected(csr.auditFrequencyMonths),
+        actual: t.auditActual(lateRuns),
         severity: 'MEDIUM',
         clauseRef: primaryClause,
       });
@@ -122,9 +165,11 @@ export async function gapAnalyzeCSR(
     if (csr.effectiveFrom.getTime() < NOW().getTime() - 24 * 30 * 24 * 60 * 60 * 1000) {
       gaps.push({
         type: 'OUTDATED_DOCUMENT',
-        subject: `CSR ${csr.csrId}`,
-        expected: 'CSR reviewed within last 24 months',
-        actual: `effectiveFrom ${csr.effectiveFrom.toISOString().slice(0, 10)}`,
+        subject: t.csrSubject(csr.csrId),
+        expected: t.outdatedExpected,
+        actual: t.outdatedActual(
+          csr.effectiveFrom.toISOString().slice(0, 10),
+        ),
         severity: 'LOW',
         clauseRef: primaryClause,
       });
@@ -146,9 +191,9 @@ export async function gapAnalyzeCSR(
       if (unpackagedRuns > 0) {
         gaps.push({
           type: 'MISSING_EVIDENCE',
-          subject: `Program ${program.name}`,
-          expected: 'Evidence Pack generated for every reported run',
-          actual: `${unpackagedRuns} reported runs without a signed package`,
+          subject: t.programSubject(program.name),
+          expected: t.evidenceExpected,
+          actual: t.evidenceActual(unpackagedRuns),
           severity: 'MEDIUM',
         });
       }
@@ -167,9 +212,9 @@ export async function gapAnalyzeCSR(
       if (stale > 0) {
         gaps.push({
           type: 'STALE_CERTIFICATE',
-          subject: `Program ${program.name}`,
-          expected: 'All suppliers TISAX ACTIVE',
-          actual: `${stale} suppliers expiring or expired`,
+          subject: t.programSubject(program.name),
+          expected: t.tisaxExpected,
+          actual: t.tisaxActual(stale),
           severity: 'HIGH',
         });
       }
@@ -192,7 +237,7 @@ export async function gapAnalyzeCSR(
         type: 'MISSING_EVIDENCE',
         subject: g.csr.csrId,
         expected: g.requirement,
-        actual: g.notes ?? 'gap detected',
+        actual: g.notes ?? t.storedFallback,
         severity:
           g.severity === 'CRITICAL'
             ? 'HIGH'

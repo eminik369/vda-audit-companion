@@ -18,6 +18,10 @@
 import { ClauseChip } from '@/components/ui/ClauseChip';
 import { StatusBadge } from '@/components/ui/StatusBadge';
 
+interface StandardsPanelProps {
+  locale?: string;
+}
+
 type Row = {
   ref: string;
   title: string;
@@ -234,7 +238,27 @@ const CAT_COLOR: Record<Row['category'], string> = {
   INFOSEC: 'text-status-success',
 };
 
-export function StandardsPanel() {
+export function StandardsPanel({ locale = 'it' }: StandardsPanelProps = {}) {
+  const isEn = locale === 'en';
+  const subtitle = isEn
+    ? 'Regulatory framework applicable to automotive Product Audit · official sources (IATF, VDA QMC, EUR-Lex, UNECE, ENX)'
+    : 'Quadro normativo applicabile al Produktaudit automotive · fonti ufficiali (IATF, VDA QMC, EUR-Lex, UNECE, ENX)';
+  const refLabel = isEn ? 'references' : 'riferimenti';
+  const footer = isEn ? (
+    <>
+      Full sources and detailed research are archived in
+      {' '}
+      <span className="font-mono text-fg-subtle">.claude/research/</span>
+      {' '} — vda65.md, iatf16949.md, oem-csrs.md, eu-regs-tisax.md.
+    </>
+  ) : (
+    <>
+      Le fonti complete e la ricerca dettagliata sono archiviate in
+      {' '}
+      <span className="font-mono text-fg-subtle">.claude/research/</span>
+      {' '} — vda65.md, iatf16949.md, oem-csrs.md, eu-regs-tisax.md.
+    </>
+  );
   const grouped = ROWS.reduce<Record<string, Row[]>>((acc, r) => {
     (acc[r.category] ||= []).push(r);
     return acc;
@@ -248,12 +272,10 @@ export function StandardsPanel() {
           <h2 className="label-caps text-fg-subtle">
             Standards &amp; Regulatory Framework
           </h2>
-          <p className="mt-1 text-xs text-fg-muted">
-            Quadro normativo applicabile al Produktaudit automotive · fonti ufficiali (IATF, VDA QMC, EUR-Lex, UNECE, ENX)
-          </p>
+          <p className="mt-1 text-xs text-fg-muted">{subtitle}</p>
         </div>
         <span className="font-mono text-2xs text-fg-faint">
-          {ROWS.length} riferimenti · rev. 2026-04
+          {ROWS.length} {refLabel} · rev. 2026-04
         </span>
       </header>
 
@@ -303,10 +325,7 @@ export function StandardsPanel() {
       </div>
 
       <footer className="mt-4 border-t border-border-subtle pt-3 text-2xs text-fg-faint">
-        Le fonti complete e la ricerca dettagliata sono archiviate in
-        {' '}
-        <span className="font-mono text-fg-subtle">.claude/research/</span>
-        {' '} — vda65.md, iatf16949.md, oem-csrs.md, eu-regs-tisax.md.
+        {footer}
       </footer>
     </section>
   );

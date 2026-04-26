@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, type ReactNode } from 'react';
+import { useLocale } from 'next-intl';
 import { ChevronDown, Info, ListChecks } from 'lucide-react';
 import { cn } from '@/lib/cn';
 
@@ -17,28 +18,81 @@ export interface ToolGuideChecklistItem {
 }
 
 export interface ToolGuideProps {
-  /** Section/page name surfaced as the panel title (left side IT, right side EN). */
   pageTitle?: ToolGuideBilingual;
-  /** Optional short tagline shown ALWAYS, even when the panel is collapsed. */
   summary?: ToolGuideBilingual;
-  /** What the screen does in the tool — 1-2 lines. */
   whatItDoes: ToolGuideBilingual;
-  /** What inputs the user / system feed in. */
   inputs: ToolGuideBilingual;
-  /** Each button / action one-by-one (lists supported). */
   buttons: ToolGuideBilingual;
-  /** What the screen produces (DB rows, files, statuses). */
   outputs: ToolGuideBilingual;
-  /** What needs to be wired to make this operational in production. */
   toMakeOperational: ToolGuideBilingual;
-  /**
-   * Optional manual checklist for things the tool cannot do alone
-   * (e.g. PKI signing, ERP push, supplier email). Rendered as
-   * checkboxes the user can tick to record manual completion locally.
-   */
   manualChecklist?: ToolGuideChecklistItem[];
-  /** Default closed (panel is opt-in). Pass `true` to start expanded. */
   defaultOpen?: boolean;
+}
+
+type Lang = 'it' | 'en';
+
+const LABELS: Record<
+  Lang,
+  {
+    badge: string;
+    pageGuide: string;
+    sectionHeader: string;
+    section1: string;
+    section2: string;
+    section3: string;
+    section4: string;
+    section5: string;
+    sectionTag: (i: number) => string;
+    collapse: string;
+    expand: string;
+    checklistTag: string;
+    checklistTitle: string;
+    aria: string;
+  }
+> = {
+  it: {
+    badge: 'Guida',
+    pageGuide: 'Guida pagina',
+    sectionHeader:
+      'SPIEGAZIONI · come si usa, cosa serve, cosa esce, cosa manca per produzione',
+    section1: 'Come si usa questa schermata',
+    section2: 'Cosa serve dargli in input',
+    section3: 'Cosa fanno i tasti e perché',
+    section4: 'Cosa ottieni come output',
+    section5: 'Cosa manca per renderlo operativo davvero',
+    sectionTag: (i) => `IT · Indicazione ${i}`,
+    collapse: '↑ Clicca per chiudere',
+    expand:
+      '↓ Clicca per vedere indicazioni complete (input, tasti, output, produzione)',
+    checklistTag: 'Checklist · Step manuali',
+    checklistTitle: 'Cose da fare a mano',
+    aria: 'Guida operativa',
+  },
+  en: {
+    badge: 'Guide',
+    pageGuide: 'Page guide',
+    sectionHeader:
+      'INSTRUCTIONS · how to use it, what it needs, what it produces, what is missing for production',
+    section1: 'How you use this screen',
+    section2: 'What you need to feed in',
+    section3: 'What each button does and why',
+    section4: 'What you get out of it',
+    section5: 'What is needed to make it production-ready',
+    sectionTag: (i) => `EN · Note ${i}`,
+    collapse: '↑ Click to collapse',
+    expand: '↓ Click for full instructions (input, buttons, output, production)',
+    checklistTag: 'Checklist · Manual steps',
+    checklistTitle: 'Manual to-do',
+    aria: 'Tool guide',
+  },
+};
+
+function pickLang(locale: string): Lang {
+  return locale === 'en' ? 'en' : 'it';
+}
+
+function pick(value: ToolGuideBilingual, lang: Lang): ToolGuideText {
+  return value[lang];
 }
 
 function renderText(value: ToolGuideText): ReactNode {
@@ -56,51 +110,27 @@ function renderText(value: ToolGuideText): ReactNode {
 
 interface SectionProps {
   index: number;
-  labelIt: string;
-  labelEn: string;
-  data: ToolGuideBilingual;
+  label: string;
+  text: ToolGuideText;
+  tag: string;
 }
 
-function GuideSection({ index, labelIt, labelEn, data }: SectionProps) {
+function GuideSection({ index, label, text, tag }: SectionProps) {
   return (
-    <div className="grid grid-cols-1 gap-3 border-t border-border-subtle py-4 first:border-t-0 lg:grid-cols-2 lg:gap-6">
-      <div>
-        <div className="mb-2 inline-flex items-center gap-2">
-          <span className="rounded-sm border border-accent-muted bg-accent-faint/20 px-1.5 py-0.5 font-mono text-2xs font-bold uppercase tracking-wider text-accent">
-            IT · Indicazione {index}
-          </span>
-          <span className="font-display text-sm font-semibold text-fg-primary">
-            {labelIt}
-          </span>
-        </div>
-        {renderText(data.it)}
+    <div className="border-t border-border-subtle py-4 first:border-t-0">
+      <div className="mb-2 inline-flex items-center gap-2">
+        <span className="rounded-sm border border-accent-muted bg-accent-faint/20 px-1.5 py-0.5 font-mono text-2xs font-bold uppercase tracking-wider text-accent">
+          {tag}
+        </span>
+        <span className="font-display text-sm font-semibold text-fg-primary">
+          {index}. {label}
+        </span>
       </div>
-      <div>
-        <div className="mb-2 inline-flex items-center gap-2">
-          <span className="rounded-sm border border-accent-muted bg-accent-faint/20 px-1.5 py-0.5 font-mono text-2xs font-bold uppercase tracking-wider text-accent">
-            EN · Note {index}
-          </span>
-          <span className="font-display text-sm font-semibold text-fg-primary">
-            {labelEn}
-          </span>
-        </div>
-        {renderText(data.en)}
-      </div>
+      {renderText(text)}
     </div>
   );
 }
 
-/**
- * ToolGuide
- * ---------
- * Bilingual (IT/EN) operator panel mounted on every page. Shows what the
- * screen does, its inputs, what each button performs, what it outputs,
- * and what would need to be wired up to make it production-ready.
- *
- * Pannello bilingue (IT/EN) montato su ogni pagina. Spiega cosa fa la
- * schermata, gli input, cosa fa ogni tasto, l'output, e cosa serve per
- * renderla operativa in produzione.
- */
 export function ToolGuide({
   pageTitle,
   summary,
@@ -112,16 +142,24 @@ export function ToolGuide({
   manualChecklist,
   defaultOpen = false,
 }: ToolGuideProps) {
-  const it = summary?.it ?? whatItDoes.it;
-  const en = summary?.en ?? whatItDoes.en;
-  const summaryIt = Array.isArray(it) ? it[0] : it;
-  const summaryEn = Array.isArray(en) ? en[0] : en;
+  const locale = useLocale();
+  const lang = pickLang(locale);
+  const L = LABELS[lang];
+
+  const summarySource = summary ?? whatItDoes;
+  const summaryValue = pick(summarySource, lang);
+  const summaryText = Array.isArray(summaryValue)
+    ? summaryValue[0]
+    : summaryValue;
+
   const [open, setOpen] = useState(defaultOpen);
   const [checked, setChecked] = useState<Record<number, boolean>>({});
 
+  const titleText = pageTitle ? pageTitle[lang] : L.pageGuide;
+
   return (
     <section
-      aria-label="Tool guide"
+      aria-label={L.aria}
       className="rounded-lg border border-border-subtle bg-bg-elevated"
     >
       <button
@@ -135,26 +173,15 @@ export function ToolGuide({
           <div className="flex-1 space-y-2">
             <div className="flex items-center gap-2">
               <span className="rounded-sm border border-accent-muted bg-accent-faint/20 px-1.5 py-0.5 font-mono text-2xs font-bold uppercase tracking-wider text-accent">
-                Guida · Guide
+                {L.badge}
               </span>
               <span className="font-display text-sm font-semibold text-fg-primary">
-                {pageTitle ? `${pageTitle.it} · ${pageTitle.en}` : 'Guida pagina · Page guide'}
+                {titleText as string}
               </span>
             </div>
-            <div className="grid grid-cols-1 gap-1 text-xs lg:grid-cols-2 lg:gap-4">
-              <p className="text-fg-muted">
-                <span className="font-mono text-2xs uppercase text-accent">IT · </span>
-                {summaryIt}
-              </p>
-              <p className="text-fg-muted">
-                <span className="font-mono text-2xs uppercase text-accent">EN · </span>
-                {summaryEn}
-              </p>
-            </div>
+            <p className="text-xs text-fg-muted">{summaryText}</p>
             <div className="text-2xs text-fg-subtle">
-              {open
-                ? '↑ Clicca per chiudere · click to collapse'
-                : '↓ Clicca per vedere indicazioni complete · click for full instructions (input, tasti, output, produzione)'}
+              {open ? L.collapse : L.expand}
             </div>
           </div>
         </div>
@@ -171,38 +198,38 @@ export function ToolGuide({
         <div className="border-t border-border-subtle bg-bg-surface px-4 pb-4 pt-1">
           <div className="border-b border-border-subtle pb-2 pt-3 text-center">
             <span className="label-caps-2xs text-fg-subtle">
-              SPIEGAZIONI · INSTRUCTIONS · come si usa, cosa serve, cosa esce, cosa manca per produzione
+              {L.sectionHeader}
             </span>
           </div>
           <GuideSection
             index={1}
-            labelIt="Come si usa questa schermata"
-            labelEn="How you use this screen"
-            data={whatItDoes}
+            label={L.section1}
+            tag={L.sectionTag(1)}
+            text={pick(whatItDoes, lang)}
           />
           <GuideSection
             index={2}
-            labelIt="Cosa serve dargli in input"
-            labelEn="What you need to feed in"
-            data={inputs}
+            label={L.section2}
+            tag={L.sectionTag(2)}
+            text={pick(inputs, lang)}
           />
           <GuideSection
             index={3}
-            labelIt="Cosa fanno i tasti e perché"
-            labelEn="What each button does and why"
-            data={buttons}
+            label={L.section3}
+            tag={L.sectionTag(3)}
+            text={pick(buttons, lang)}
           />
           <GuideSection
             index={4}
-            labelIt="Cosa ottieni come output"
-            labelEn="What you get out of it"
-            data={outputs}
+            label={L.section4}
+            tag={L.sectionTag(4)}
+            text={pick(outputs, lang)}
           />
           <GuideSection
             index={5}
-            labelIt="Cosa manca per renderlo operativo davvero"
-            labelEn="What is needed to make it production-ready"
-            data={toMakeOperational}
+            label={L.section5}
+            tag={L.sectionTag(5)}
+            text={pick(toMakeOperational, lang)}
           />
 
           {manualChecklist && manualChecklist.length > 0 && (
@@ -210,10 +237,10 @@ export function ToolGuide({
               <div className="mb-2 flex items-center gap-2">
                 <ListChecks className="h-4 w-4 text-accent" aria-hidden />
                 <span className="rounded-sm border border-accent-muted bg-accent-faint/20 px-1.5 py-0.5 font-mono text-2xs font-bold uppercase tracking-wider text-accent">
-                  Checklist 6 · Step manuali
+                  {L.checklistTag}
                 </span>
                 <span className="font-display text-sm font-semibold text-fg-primary">
-                  Cose da fare a mano · Manual to-do
+                  {L.checklistTitle}
                 </span>
               </div>
               <ul className="space-y-2">
@@ -235,9 +262,7 @@ export function ToolGuide({
                         checked[i] ? 'text-fg-subtle line-through' : 'text-fg-muted',
                       )}
                     >
-                      <span className="text-fg-primary">IT:</span> {item.it}
-                      <br />
-                      <span className="text-fg-primary">EN:</span> {item.en}
+                      {item[lang]}
                     </label>
                   </li>
                 ))}
