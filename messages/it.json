@@ -1,0 +1,1345 @@
+{
+  "app": {
+    "name": "AI Quality & Audit Companion",
+    "short_name": "Audit Companion",
+    "tagline": "Console operativa per audit VDA 6.5 e qualità di serie",
+    "description": "Copilot AI per audit di prodotto VDA 6.5, IATF 16949, gestione non conformità 8D e controllo qualità in stabilimento.",
+    "poweredBy": "Powered by evidence-first AI",
+    "demoBadge": "Demo",
+    "environmentLabel": "Ambiente dimostrativo",
+    "plant": "Stabilimento di Torino — Linea T3",
+    "tenant": "Quality Engineering · Gruppo OEM"
+  },
+  "nav": {
+    "group": {
+      "operations": "Operazioni audit",
+      "evidence": "Evidenze & Intelligence",
+      "governance": "Compliance & governance",
+      "admin": "Amministrazione"
+    },
+    "dashboard": "Cruscotto",
+    "audits": "Audit",
+    "auditsPrograms": "Programmi",
+    "auditsPlans": "Piani",
+    "auditsRuns": "Esecuzioni",
+    "findings": "Rilievi",
+    "ncCapa": "NC & CAPA",
+    "documents": "Documenti & Copilot",
+    "vision": "Ispezione visiva",
+    "anomaly": "Anomalie & SPC",
+    "traceability": "Tracciabilità",
+    "rca": "Root Cause",
+    "csr": "CSR OEM",
+    "suppliers": "Fornitori",
+    "reports": "Report & Pacchetti",
+    "settings": "Impostazioni",
+    "help": "Guida",
+    "whatsNew": "Novità",
+    "skipToContent": "Salta al contenuto principale",
+    "collapseSidebar": "Comprimi barra laterale",
+    "expandSidebar": "Espandi barra laterale",
+    "breadcrumbSeparator": "/",
+    "search": "Cerca ovunque",
+    "commandPalette": "Apri palette comandi",
+    "commandRecent": "Recenti",
+    "commandShortcuts": "Scorciatoie",
+    "commandEmpty": "Nessun risultato per questa ricerca.",
+    "notifications": "Notifiche",
+    "unreadInsights": "{count, plural, =0 {Nessun nuovo insight} one {# nuovo insight AI} other {# nuovi insight AI}}"
+  },
+  "actions": {
+    "create": "Crea",
+    "new": "Nuovo",
+    "save": "Salva",
+    "saveAndClose": "Salva e chiudi",
+    "saveDraft": "Salva bozza",
+    "cancel": "Annulla",
+    "delete": "Elimina",
+    "remove": "Rimuovi",
+    "edit": "Modifica",
+    "rename": "Rinomina",
+    "duplicate": "Duplica",
+    "archive": "Archivia",
+    "restore": "Ripristina",
+    "export": "Esporta",
+    "import": "Importa",
+    "upload": "Carica",
+    "download": "Scarica",
+    "downloadPdf": "Scarica PDF",
+    "downloadZip": "Scarica ZIP",
+    "search": "Cerca",
+    "filter": "Filtra",
+    "clearFilters": "Azzera filtri",
+    "close": "Chiudi",
+    "confirm": "Conferma",
+    "apply": "Applica",
+    "submit": "Invia",
+    "send": "Invia",
+    "resend": "Re-invia",
+    "approve": "Approva",
+    "reject": "Rifiuta",
+    "escalate": "Escalation",
+    "sign": "Firma",
+    "seal": "Sigilla",
+    "unseal": "Annulla sigillo",
+    "view": "Visualizza",
+    "open": "Apri",
+    "openInNewTab": "Apri in nuova scheda",
+    "copyLink": "Copia link",
+    "copy": "Copia",
+    "refresh": "Aggiorna",
+    "retry": "Riprova",
+    "assign": "Assegna",
+    "reassign": "Riassegna",
+    "unassign": "Rimuovi assegnatario",
+    "resolve": "Risolvi",
+    "reopen": "Riapri",
+    "classify": "Classifica",
+    "reclassify": "Riclassifica",
+    "attach": "Allega",
+    "detach": "Stacca",
+    "link": "Collega",
+    "unlink": "Scollega",
+    "promote": "Promuovi",
+    "adopt": "Adotta",
+    "dismiss": "Scarta",
+    "markRead": "Segna come letto",
+    "markUnread": "Segna come da leggere",
+    "next": "Avanti",
+    "previous": "Indietro",
+    "back": "Indietro",
+    "finish": "Termina",
+    "runDetection": "Avvia rilevamento",
+    "generate": "Genera",
+    "preview": "Anteprima",
+    "expand": "Espandi",
+    "collapse": "Comprimi",
+    "pin": "Fissa",
+    "unpin": "Sblocca",
+    "more": "Altro",
+    "showMore": "Mostra altro",
+    "showLess": "Mostra meno",
+    "selectAll": "Seleziona tutto",
+    "deselectAll": "Deseleziona tutto",
+    "learnMore": "Scopri di più"
+  },
+  "status": {
+    "open": "Aperto",
+    "closed": "Chiuso",
+    "draft": "Bozza",
+    "inProgress": "In corso",
+    "inReview": "In revisione",
+    "approved": "Approvato",
+    "rejected": "Rifiutato",
+    "archived": "Archiviato",
+    "pending": "In attesa",
+    "passed": "Conforme",
+    "failed": "Non conforme",
+    "blocked": "Bloccato",
+    "overdue": "In ritardo",
+    "dueSoon": "In scadenza",
+    "escalated": "Escalation attiva",
+    "sealed": "Sigillato",
+    "unsealed": "Non sigillato",
+    "scheduled": "Pianificato",
+    "completed": "Completato",
+    "cancelled": "Annullato",
+    "active": "Attivo",
+    "inactive": "Disattivato",
+    "flagged": "Segnalato",
+    "unflagged": "Non segnalato",
+    "suggested": "Suggerito",
+    "adopted": "Adottato",
+    "dismissed": "Scartato",
+    "reviewed": "Verificato",
+    "unreviewed": "Da verificare",
+    "connected": "Connesso",
+    "disconnected": "Disconnesso",
+    "lastSync": "Ultima sincronizzazione",
+    "hold": "In sospeso",
+    "in_process": "In lavorazione",
+    "released": "Rilasciato",
+    "recalled": "Richiamato"
+  },
+  "severity": {
+    "a": "A",
+    "b": "B",
+    "c": "C",
+    "label": {
+      "a": "A — Critico",
+      "b": "B — Maggiore",
+      "c": "C — Minore"
+    },
+    "short": {
+      "a": "Critico",
+      "b": "Maggiore",
+      "c": "Minore"
+    },
+    "description": {
+      "a": "Difetto critico: pregiudica la sicurezza del prodotto, la conformità legale o l'uso previsto. Richiede informazione immediata al cliente e blocco del lotto secondo CSR OEM.",
+      "b": "Difetto maggiore: riduce significativamente l'usabilità o la durata del prodotto. Richiede contenimento rapido e azioni correttive sistemiche.",
+      "c": "Difetto minore: non compromette la funzionalità ma scosta dalle specifiche o dall'aspetto atteso. Trattato in miglioramento continuo; sistematico se ricorrente."
+    },
+    "longDescription": {
+      "a": "Classe A conforme VDA 6.5 § 3.2 — difetto che comporta rischio di incidente, richiamo o perdita di omologazione. Escalation obbligatoria entro SLA OEM.",
+      "b": "Classe B conforme VDA 6.5 § 3.2 — difetto che causa reclamo cliente ragionevolmente prevedibile. Contenimento entro 24h, CAPA documentata.",
+      "c": "Classe C conforme VDA 6.5 § 3.2 — non conformità di finitura o tolleranza secondaria. Monitoraggio di ricorrenza per eventuale promozione a Classe B."
+    },
+    "filter": "Tutte le classi"
+  },
+  "common": {
+    "yes": "Sì",
+    "no": "No",
+    "na": "N/D",
+    "none": "Nessuno",
+    "all": "Tutti",
+    "any": "Qualsiasi",
+    "loading": "Caricamento…",
+    "loadingData": "Caricamento dati in corso…",
+    "saving": "Salvataggio in corso…",
+    "saved": "Salvato",
+    "unsavedChanges": "Modifiche non salvate",
+    "unsavedChangesWarning": "Le modifiche non salvate andranno perse. Vuoi procedere?",
+    "error": "Errore",
+    "errorOccurred": "Si è verificato un errore",
+    "tryAgain": "Riprova tra qualche istante",
+    "success": "Operazione riuscita",
+    "successGeneric": "Operazione completata correttamente",
+    "warning": "Attenzione",
+    "info": "Informazione",
+    "confirmDelete": "Confermi l'eliminazione? L'operazione non è reversibile.",
+    "confirmDeleteTyped": "Scrivi «{phrase}» per confermare l'eliminazione",
+    "noData": "Nessun dato disponibile",
+    "noResults": "Nessun risultato trovato",
+    "noResultsFor": "Nessun risultato per «{query}»",
+    "tryDifferentFilter": "Prova a modificare o azzerare i filtri",
+    "searchPlaceholder": "Cerca…",
+    "selectOption": "Seleziona un'opzione",
+    "selectDate": "Seleziona una data",
+    "from": "Dal",
+    "to": "Al",
+    "lastUpdated": "Ultimo aggiornamento {date}",
+    "createdAt": "Creato il {date}",
+    "updatedAt": "Aggiornato il {date}",
+    "by": "da {name}",
+    "justNow": "Adesso",
+    "minutesAgo": "{count, plural, one {# minuto fa} other {# minuti fa}}",
+    "hoursAgo": "{count, plural, one {# ora fa} other {# ore fa}}",
+    "daysAgo": "{count, plural, one {# giorno fa} other {# giorni fa}}",
+    "dateFormatShort": "dd/MM/yyyy",
+    "dateFormatLong": "d MMMM yyyy",
+    "dateTimeFormat": "dd/MM/yyyy HH:mm",
+    "timeFormat": "HH:mm",
+    "pagination": {
+      "rowsPerPage": "Righe per pagina",
+      "showing": "{from}–{to} di {total}",
+      "page": "Pagina {page} di {total}",
+      "first": "Prima",
+      "last": "Ultima",
+      "next": "Successiva",
+      "previous": "Precedente"
+    },
+    "count": "{count, plural, =0 {nessun elemento} one {# elemento} other {# elementi}}",
+    "itemsSelected": "{count, plural, =0 {Nessuna riga selezionata} one {# riga selezionata} other {# righe selezionate}}",
+    "requiredField": "Campo obbligatorio",
+    "optional": "opzionale",
+    "moreEllipsis": "altro…",
+    "fileSize": {
+      "kb": "{value} KB",
+      "mb": "{value} MB"
+    },
+    "hash": "Hash",
+    "copied": "Copiato negli appunti",
+    "languageName": "Italiano",
+    "languageNameEn": "Inglese",
+    "search": "Cerca",
+    "anyOption": "Qualsiasi",
+    "selectRow": "Seleziona una riga per vedere i dettagli"
+  },
+  "dashboard": {
+    "title": "Cruscotto qualità",
+    "subtitle": "Stato audit di prodotto, rilievi aperti e readiness CSR in tempo reale.",
+    "today": "Oggi, {date}",
+    "welcome": "Ciao {name}, ecco lo stato della linea oggi.",
+    "kpis": {
+      "auditPrepTime": "Tempo prep. audit",
+      "auditPrepTimeHint": "Ore medie per preparare un pacchetto audit VDA 6.5 completo.",
+      "evidenceCoverage": "Copertura evidenze",
+      "evidenceCoverageHint": "Percentuale di documenti obbligatori presenti e firmati.",
+      "recurrenceRate": "Tasso ricorrenza",
+      "recurrenceRateHint": "Rilievi che si ripetono entro 90 giorni — indicatore efficacia CAPA.",
+      "openFindings": "Rilievi aperti",
+      "openFindingsHint": "Rilievi attivi suddivisi per severità A/B/C.",
+      "onTimeCapa": "CAPA a tempo",
+      "onTimeCapaHint": "Quota di azioni correttive chiuse entro la scadenza concordata.",
+      "csrCompliance": "Compliance CSR",
+      "csrComplianceHint": "Copertura media dei requisiti CSR OEM monitorati.",
+      "deltaVsLastWeek": "vs settimana scorsa",
+      "deltaVsLastMonth": "vs mese scorso",
+      "trendUp": "In aumento",
+      "trendDown": "In calo",
+      "trendFlat": "Stabile"
+    },
+    "sections": {
+      "upcomingAudits": "Audit pianificati",
+      "recentFindings": "Ultimi rilievi",
+      "aiInsights": "Insight AI",
+      "csrCompliance": "Compliance CSR per OEM",
+      "supplierRisk": "Fornitori a rischio",
+      "quickActions": "Azioni rapide"
+    },
+    "empty": {
+      "upcomingAudits": "Nessun audit pianificato nei prossimi 14 giorni.",
+      "recentFindings": "Nessun rilievo registrato nelle ultime 72 ore.",
+      "aiInsights": "Nessun insight AI attivo. Esegui un'analisi per generare suggerimenti.",
+      "supplierRisk": "Nessun fornitore al di sopra della soglia di rischio."
+    },
+    "widgets": {
+      "nextAudit": "Prossimo audit",
+      "nextAuditIn": "Tra {days, plural, one {# giorno} other {# giorni}}",
+      "openNc": "NC aperte",
+      "criticalFindings": "Critici (A) aperti",
+      "sealedPackages": "Pacchetti sigillati (30gg)"
+    },
+    "aiInsights": {
+      "explain": "Perché questo insight?",
+      "dismiss": "Scarta insight",
+      "ack": "Ricevuto",
+      "newBadge": "Nuovo",
+      "generatedBy": "Generato dal motore di regole AI · {time}"
+    }
+  },
+  "audits": {
+    "title": "Audit di prodotto",
+    "subtitle": "Programmi, piani ed esecuzioni VDA 6.5 / IATF 16949.",
+    "tabs": {
+      "programs": "Programmi",
+      "plans": "Piani",
+      "runs": "Esecuzioni"
+    },
+    "newAudit": "Nuovo audit",
+    "newRun": "Nuova esecuzione",
+    "newPlan": "Nuovo piano",
+    "newProgram": "Nuovo programma",
+    "filters": {
+      "status": "Stato",
+      "program": "Programma",
+      "plan": "Piano",
+      "auditor": "Auditor",
+      "productFamily": "Famiglia prodotto",
+      "supplier": "Fornitore",
+      "dateRange": "Intervallo date",
+      "scope": "Ambito",
+      "search": "Cerca…"
+    },
+    "columns": {
+      "id": "ID",
+      "name": "Nome",
+      "program": "Programma",
+      "plan": "Piano",
+      "product": "Prodotto",
+      "supplier": "Fornitore",
+      "scheduledFor": "Pianificato per",
+      "auditor": "Auditor",
+      "status": "Stato",
+      "progress": "Avanzamento",
+      "findings": "Rilievi",
+      "scope": "Ambito",
+      "frequency": "Frequenza",
+      "lastRun": "Ultima esecuzione",
+      "nextRun": "Prossima esecuzione",
+      "duration": "Durata"
+    },
+    "frequency": {
+      "annual": "Annuale",
+      "semiAnnual": "Semestrale",
+      "quarterly": "Trimestrale",
+      "monthly": "Mensile",
+      "adHoc": "Ad hoc"
+    },
+    "checklist": {
+      "categories": {
+        "packaging": "Imballo",
+        "labelling": "Etichettatura",
+        "dimensional": "Dimensionale",
+        "functional": "Funzionale",
+        "material": "Materiale",
+        "traceability": "Tracciabilità",
+        "safety": "Sicurezza prodotto",
+        "visual": "Visivo / estetico"
+      },
+      "ratings": {
+        "conforms": "Conforme",
+        "partial": "Parzialmente conforme",
+        "nonconforming": "Non conforme",
+        "na": "Non applicabile"
+      },
+      "progress": "Progresso",
+      "pendingItems": "{count, plural, one {# voce in sospeso} other {# voci in sospeso}}",
+      "autosaved": "Salvato automaticamente {time}",
+      "addNote": "Aggiungi nota",
+      "attachEvidence": "Allega evidenza",
+      "suggestedCitations": "Citazioni suggerite",
+      "finalize": "Finalizza esecuzione",
+      "finalizeConfirm": "Confermi la finalizzazione? Dopo la chiusura le risposte diventano immutabili e si genera il pacchetto audit.",
+      "reopen": "Riapri per correzione",
+      "itemMissingRating": "Rating mancante",
+      "requirement": "Requisito",
+      "clauseRef": "Rif. clausola",
+      "title": "Checklist VDA 6.5",
+      "empty": "Nessuna voce in checklist."
+    },
+    "run": {
+      "header": "Esecuzione audit",
+      "startedAt": "Avviato il {date}",
+      "finalizedAt": "Finalizzato il {date}",
+      "auditorList": "Auditor:",
+      "sampleSize": "Numerosità campione: {n}",
+      "sectionsNav": "Sezioni checklist",
+      "submitForReview": "Invia per revisione",
+      "openEvidence": "Apri evidenze ({count})"
+    },
+    "new": {
+      "title": "Nuova esecuzione audit",
+      "description": "Seleziona piano, auditor e data. Lo scope viene pre-compilato dal piano e può essere sovrascritto.",
+      "planLabel": "Piano audit",
+      "dateLabel": "Data pianificata",
+      "auditorsLabel": "Auditor assegnati",
+      "sampleLabel": "Dimensione campione",
+      "scopeLabel": "Ambito (override)",
+      "createRun": "Crea esecuzione"
+    },
+    "empty": {
+      "programs": "Nessun programma audit configurato.",
+      "plans": "Nessun piano audit per questo programma.",
+      "runs": "Nessuna esecuzione corrisponde ai filtri correnti."
+    },
+    "back": "Torna agli audit",
+    "summary": "Sommario",
+    "controlPlan": "Control Plan",
+    "findings": "Findings"
+  },
+  "findings": {
+    "title": "Rilievi audit",
+    "subtitle": "Classificazione A/B/C, evidenze e ciclo di risoluzione.",
+    "new": "Nuovo rilievo",
+    "bulkAssign": "Assegna in blocco",
+    "exportCsv": "Esporta CSV",
+    "columns": {
+      "id": "ID",
+      "severity": "Classe",
+      "title": "Titolo",
+      "product": "Prodotto",
+      "supplier": "Fornitore",
+      "detectedAt": "Rilevato il",
+      "status": "Stato",
+      "assignee": "Assegnatario",
+      "source": "Origine",
+      "ncLink": "NC collegata",
+      "runRef": "Esecuzione",
+      "age": "Età"
+    },
+    "filters": {
+      "severity": "Severità",
+      "status": "Stato",
+      "supplier": "Fornitore",
+      "assignee": "Assegnatario",
+      "source": "Origine rilievo",
+      "dateRange": "Rilevato tra",
+      "search": "Cerca per ID, titolo o prodotto"
+    },
+    "sources": {
+      "audit": "Audit VDA 6.5",
+      "vision": "Ispezione visiva AI",
+      "anomaly": "Anomalia SPC",
+      "customer": "Reclamo cliente",
+      "supplier": "Segnalazione fornitore",
+      "internal": "Controllo interno"
+    },
+    "summary": {
+      "total": "Rilievi totali",
+      "a": "Classe A — Critici",
+      "b": "Classe B — Maggiori",
+      "c": "Classe C — Minori"
+    },
+    "empty": "Nessun rilievo corrisponde ai filtri attivi.",
+    "detail": {
+      "summary": "Riepilogo",
+      "description": "Descrizione",
+      "impact": "Impatto",
+      "evidence": "Evidenze",
+      "timeline": "Cronologia",
+      "relatedRun": "Audit di origine",
+      "linkedNc": "NC/CAPA collegata",
+      "actions": "Azioni",
+      "reclassify": "Riclassifica severità",
+      "reclassifyReason": "Motivo della riclassificazione",
+      "promoteTo8d": "Promuovi a 8D",
+      "linkRca": "Collega Root Cause",
+      "updateStatus": "Aggiorna stato",
+      "addNote": "Aggiungi nota interna",
+      "author": "Autore",
+      "run": "Audit run",
+      "created": "Creato",
+      "updated": "Aggiornato",
+      "aiAssisted": "Classificazione suggerita da AI"
+    },
+    "classificationWizard": {
+      "title": "Classificazione assistita",
+      "step1": "Definizione problema",
+      "step2": "Valutazione impatto",
+      "step3": "Proposta severità",
+      "aiSuggestion": "Suggerimento AI",
+      "aiSuggestionBody": "L'AI propone {severity} sulla base di {count, plural, one {# caso simile} other {# casi simili}}. La decisione finale spetta sempre all'auditor.",
+      "severityPrompt": "Quale severità confermi?",
+      "completeClassification": "Conferma classificazione"
+    },
+    "evidenceTab": {
+      "empty": "Nessuna evidenza collegata al rilievo.",
+      "dropzone": "Trascina qui foto, misure o documenti (max {size} MB).",
+      "kinds": {
+        "image": "Immagine",
+        "doc": "Documento",
+        "signal": "Segnale / misura",
+        "note": "Nota"
+      }
+    },
+    "statusTransitions": {
+      "openToInReview": "In revisione",
+      "inReviewToClosed": "Chiudi rilievo",
+      "closedToReopened": "Riapri rilievo",
+      "escalate": "Escalation"
+    },
+    "back": "Torna ai findings",
+    "severity": "Severità",
+    "table": {
+      "title": "Elenco findings",
+      "code": "Codice",
+      "severity": "Severità",
+      "clause": "Clausola",
+      "title2": "Titolo",
+      "status": "Stato",
+      "created": "Creato"
+    }
+  },
+  "ncCapa": {
+    "title": "NC & CAPA · Flusso 8D",
+    "subtitle": "Contenimento, azioni correttive e prevenzione di ricorrenza secondo metodologia 8D.",
+    "board": {
+      "columns": {
+        "d1": "D1 · Team",
+        "d2": "D2 · Problema",
+        "d3": "D3 · Contenimento",
+        "d4": "D4 · Root Cause",
+        "d5": "D5 · CAPA",
+        "d6": "D6 · Verifica",
+        "d7": "D7 · Prevenzione",
+        "d8": "D8 · Chiusura",
+        "closed": "Archiviate"
+      },
+      "title": "Workflow 8D"
+    },
+    "stepNames": {
+      "d1": "D1 — Costituzione team",
+      "d2": "D2 — Descrizione problema",
+      "d3": "D3 — Azioni di contenimento",
+      "d4": "D4 — Root cause definita",
+      "d5": "D5 — Definizione CAPA",
+      "d6": "D6 — Verifica efficacia CAPA",
+      "d7": "D7 — Prevenzione ricorrenza",
+      "d8": "D8 — Riconoscimento team",
+      "D1": "D1 · Team",
+      "D2": "D2 · Descrivi il problema",
+      "D3": "D3 · Contenimento",
+      "D4": "D4 · Causa radice",
+      "D5": "D5 · Azione correttiva",
+      "D6": "D6 · Verifica efficacia",
+      "D7": "D7 · Prevenzione ricorrenza",
+      "D8": "D8 · Congratulazioni al team"
+    },
+    "stepDescriptions": {
+      "d1": "Nomina del team multidisciplinare responsabile del caso (qualità, produzione, ingegneria, fornitore se applicabile).",
+      "d2": "Descrizione oggettiva del problema con 5W2H: cosa, dove, quando, chi, perché, come, quanto.",
+      "d3": "Azioni immediate per contenere l'effetto sul cliente: selezione, blocco, rilavorazione, quarantena lotti.",
+      "d4": "Identificazione della causa radice mediante 5-Why, Ishikawa o simili. Distinzione tra causa tecnica e causa sistemica.",
+      "d5": "Definizione delle azioni correttive e preventive che eliminano la causa radice, con owner e scadenze.",
+      "d6": "Verifica sperimentale che le azioni siano efficaci: dati pre/post, carta di controllo SPC, KPI Recurrence.",
+      "d7": "Aggiornamento documenti (Control Plan, PFMEA, WI) e diffusione cross-line per prevenire la ricorrenza.",
+      "d8": "Chiusura formale, lessons learned e riconoscimento al team. Archiviazione evidenze nel pacchetto audit.",
+      "D1": "Costituire un team cross-funzionale con competenze e autorità adeguate.",
+      "D2": "Descrivere il problema in modo quantitativo: cosa, dove, quando, quanto.",
+      "D3": "Implementare azioni di contenimento temporanee per proteggere il cliente.",
+      "D4": "Identificare e verificare le cause radice (5-Why, Fishbone, DOE).",
+      "D5": "Definire e selezionare le azioni correttive permanenti.",
+      "D6": "Implementare e verificare l'efficacia delle azioni correttive.",
+      "D7": "Aggiornare PFMEA/Control Plan e sistema per prevenire ricorrenza.",
+      "D8": "Riconoscere il contributo del team e chiudere formalmente il caso."
+    },
+    "newFromFinding": "Crea da rilievo",
+    "effectiveness": {
+      "title": "Verifica efficacia",
+      "preFix": "Tasso difetti pre-CAPA",
+      "postFix": "Tasso difetti post-CAPA",
+      "delta": "Riduzione",
+      "lotsMonitored": "Lotti monitorati",
+      "samplesAnalysed": "Campioni analizzati",
+      "chartTitle": "Tasso difetti pre/post correzione"
+    },
+    "empty": "Nessuna NC attiva in questa colonna.",
+    "filters": {
+      "owner": "Responsabile",
+      "severity": "Severità rilievo collegato",
+      "supplier": "Fornitore",
+      "productFamily": "Famiglia prodotto"
+    },
+    "actions": {
+      "advance": "Avanza stadio",
+      "rollback": "Rollback stadio",
+      "closeCapa": "Chiudi CAPA",
+      "reopenCapa": "Riapri CAPA",
+      "markComplete": "Marca stadio completato",
+      "linkFinding": "Collega rilievo"
+    },
+    "status": {
+      "open": "Aperto",
+      "in_capa": "In CAPA",
+      "capa_verified": "CAPA verificata",
+      "closed": "Chiuso"
+    },
+    "back": "Torna a NC & CAPA",
+    "progress": "Progresso 8D",
+    "containment": "Azione di contenimento"
+  },
+  "documents": {
+    "title": "Biblioteca documenti",
+    "subtitle": "Control plan, istruzioni di lavoro, specifiche, CSR OEM e rapporti audit.",
+    "library": "Biblioteca",
+    "uploadTitle": "Carica documento",
+    "uploadHint": "PDF, DOCX, XLSX fino a {size} MB. Gli allegati >2 MB passano dall'upload API.",
+    "dropzonePrompt": "Trascina qui i file o clicca per selezionarli",
+    "columns": {
+      "title": "Titolo",
+      "type": "Tipo",
+      "revision": "Revisione",
+      "oem": "OEM",
+      "clauses": "Clausole",
+      "updatedAt": "Aggiornato",
+      "status": "Stato",
+      "size": "Dimensione",
+      "owner": "Owner"
+    },
+    "types": {
+      "controlPlan": "Control Plan",
+      "workInstruction": "Istruzione di lavoro",
+      "specification": "Specifica tecnica",
+      "auditReport": "Rapporto audit",
+      "csr": "CSR OEM",
+      "pfmea": "PFMEA",
+      "dfmea": "DFMEA",
+      "procedure": "Procedura",
+      "certificate": "Certificato",
+      "drawing": "Disegno tecnico",
+      "supplierEvidence": "Evidenza fornitore",
+      "other": "Altro"
+    },
+    "filters": {
+      "type": "Tipo",
+      "oem": "OEM",
+      "clause": "Clausola",
+      "revisionStatus": "Stato revisione",
+      "search": "Cerca per titolo, clausola o OEM"
+    },
+    "versions": {
+      "title": "Versioni",
+      "version": "Rev. {n}",
+      "current": "Corrente",
+      "superseded": "Superata",
+      "compare": "Confronta versioni",
+      "uploadNewRevision": "Carica nuova revisione",
+      "revisionNote": "Note di revisione"
+    },
+    "clauseRefs": {
+      "title": "Clausole collegate",
+      "addClause": "Aggiungi clausola",
+      "empty": "Nessuna clausola mappata per questo documento."
+    },
+    "citations": {
+      "openSource": "Apri documento sorgente",
+      "pinCitation": "Fissa citazione",
+      "unpinCitation": "Rimuovi fissaggio",
+      "jumpToClause": "Vai alla clausola",
+      "noCitations": "Nessuna citazione per questa risposta — contenuto bloccato dalla no-answer policy."
+    },
+    "viewer": {
+      "toc": "Indice",
+      "highlightClause": "Evidenzia clausola {clause}",
+      "copyAnchor": "Copia ancoraggio clausola",
+      "backlinks": "Riferimenti in entrata",
+      "backlinksEmpty": "Nessun rilievo o NC fa ancora riferimento a questo documento."
+    },
+    "ragChat": {
+      "title": "Audit Copilot",
+      "subtitle": "RAG basato su documenti, con citazioni obbligatorie per ogni risposta.",
+      "placeholder": "Chiedi al Copilot…",
+      "sendHint": "Invio per inviare · Shift+Invio per nuova riga",
+      "disclaimer": "Le risposte sono basate su documenti caricati. Se non esiste una fonte affidabile, il Copilot risponde «Non dispongo di una fonte affidabile».",
+      "noAnswer": "Non dispongo di una fonte affidabile per rispondere.",
+      "noAnswerTitle": "Nessuna fonte affidabile",
+      "noAnswerHint": "Prova a riformulare o a restringere l'ambito a documenti specifici.",
+      "thinking": "Recupero evidenze in corso…",
+      "newSession": "Nuova sessione",
+      "sessionHistory": "Sessioni recenti",
+      "pinnedCitations": "Citazioni fissate",
+      "filterByDocs": "Limita a documenti selezionati",
+      "filterByOem": "Filtra per OEM",
+      "citationInlineLabel": "Fonte",
+      "suggested": "Prompt suggeriti",
+      "searchFullText": "per ricerca full-text",
+      "citations": "Citazioni",
+      "askedByUser": "Domanda utente",
+      "copilotAnswer": "Risposta Copilot",
+      "emptyState": "Chiedi al Copilot una policy, un control plan o un rilievo ricorrente — ogni risposta includerà citazioni verificabili.",
+      "suggestedPrompts": [
+        "Qual è la frequenza richiesta per VW?",
+        "Mostra Control Plan per prodotto VW-8K0907468G",
+        "Findings ricorrenti categoria etichettatura"
+      ]
+    },
+    "kpi": {
+      "total": "Totale documenti",
+      "pendingReview": "In attesa di revisione",
+      "wormSealed": "Sigillati WORM",
+      "aiCoverage": "Copertura AI"
+    },
+    "tabs": {
+      "content": "Contenuto",
+      "versions": "Versioni",
+      "evidence": "Evidenze collegate",
+      "clauseCoverage": "Copertura clausole"
+    },
+    "detailHeader": {
+      "effectiveFrom": "In vigore dal",
+      "hash": "Hash",
+      "locale": "Lingua",
+      "version": "Revisione",
+      "supplier": "Fornitore"
+    },
+    "empty": "La biblioteca è vuota. Carica un documento per iniziare."
+  },
+  "vision": {
+    "title": "Ispezione Visiva",
+    "subtitle": "Rilevamento difetti basato su AI.",
+    "uploadImage": "Carica immagine",
+    "uploadHint": "JPG, PNG, WebP fino a {size} MB. Le immagini multiple possono essere zippate.",
+    "batchUpload": "Carica batch",
+    "detectedDefects": "Difetti rilevati",
+    "noDefects": "Nessun difetto rilevato",
+    "scanRunning": "Analisi in corso…",
+    "runDetection": "Rilancia rilevamento",
+    "rerunDetection": "Rianalizza immagine",
+    "confidence": "Confidenza",
+    "confidenceShort": "Conf.",
+    "classes": {
+      "scratch": "Graffio",
+      "dent": "Ammaccatura",
+      "missingLabel": "Etichetta mancante",
+      "contamination": "Contaminazione",
+      "crack": "Cricca",
+      "misprint": "Stampa errata",
+      "colorDeviation": "Deriva colore",
+      "other": "Altro"
+    },
+    "filters": {
+      "line": "Linea",
+      "product": "Prodotto",
+      "shift": "Turno",
+      "dateRange": "Intervallo",
+      "defectClass": "Classe difetto"
+    },
+    "thumbnails": "Miniature",
+    "showClasses": "Classi visibili",
+    "hideAllClasses": "Nascondi tutte",
+    "showAllClasses": "Mostra tutte",
+    "promoteToFinding": "Promuovi a rilievo",
+    "promoteSeverityPrompt": "Seleziona la severità del rilievo generato",
+    "reviewedBadge": "Verificato",
+    "empty": "Nessuna immagine nell'intervallo selezionato.",
+    "selectThumbnail": "Seleziona una miniatura",
+    "selectThumbnailHint": "Clicca una riga qui sopra per aprire l'overlay di rilevamento difetti.",
+    "canvas": "Area di analisi",
+    "scanRunningBanner": "Scanline in corso — non interrompere",
+    "flagDefect": "Segnala",
+    "sidebar": {
+      "defects": "Difetti rilevati",
+      "result": "Esito",
+      "station": "Stazione",
+      "capturedAt": "Acquisito il",
+      "flagReason": "Motivo segnalazione"
+    },
+    "overallResult": {
+      "PASS": "Conforme",
+      "FAIL": "Non conforme",
+      "REVIEW": "Revisione"
+    },
+    "stage": {
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "resetZoom": "Reset zoom",
+      "toggleOverlay": "Mostra/nascondi overlay"
+    },
+    "inspectionList": "Ispezioni",
+    "selectInspection": "Seleziona un'ispezione"
+  },
+  "anomaly": {
+    "title": "Rilevamento Anomalie",
+    "subtitle": "SPC e rilevamento deviazioni su lotti e test.",
+    "selectSeries": "Seleziona serie",
+    "noSeries": "Nessuna serie disponibile per la linea selezionata.",
+    "runDetection": "Esegui rilevamento",
+    "method": "Metodo",
+    "methods": {
+      "iforest": "Isolation Forest",
+      "autoencoder": "Autoencoder",
+      "spcRules": "Regole SPC (Western Electric)"
+    },
+    "ranges": {
+      "d7": "Ultimi 7 giorni",
+      "d30": "Ultimi 30 giorni",
+      "d90": "Ultimi 90 giorni"
+    },
+    "chart": {
+      "value": "Valore",
+      "ucl": "UCL — Limite superiore",
+      "lcl": "LCL — Limite inferiore",
+      "mean": "Media",
+      "target": "Target",
+      "timestamp": "Timestamp",
+      "lot": "Lotto",
+      "sample": "Campione",
+      "sigma": "σ"
+    },
+    "detectedAnomalies": "Anomalie rilevate",
+    "noAnomalies": "Nessuna anomalia nel periodo selezionato.",
+    "anomalyList": {
+      "flaggedAt": "Segnalato il",
+      "value": "Valore",
+      "deviation": "Deviazione",
+      "lot": "Lotto",
+      "actions": "Azioni"
+    },
+    "markFalsePositive": "Segna come falso positivo",
+    "createFinding": "Crea rilievo",
+    "detectionRunning": "Rilevamento in corso · {samples, plural, one {# campione} other {# campioni}} analizzati",
+    "lastRun": "Ultima esecuzione: {time}",
+    "leadTime": "Lead time medio rispetto a NC: {hours} h",
+    "kpi": {
+      "lotsMonitored": "Lotti monitorati",
+      "activeAlerts": "Anomalie attive"
+    },
+    "columns": {
+      "lot": "Lotto",
+      "product": "Prodotto",
+      "status": "Stato",
+      "lastValue": "Ultimo valore",
+      "anomalies": "Anomalie",
+      "lastSync": "Ultima sync",
+      "testType": "Tipo test"
+    },
+    "status": {
+      "NORMAL": "Normale",
+      "WARNING": "Attenzione",
+      "ANOMALY": "Anomalia"
+    },
+    "selectLot": "Seleziona un lotto",
+    "selectLotHint": "Clicca una riga della tabella per aprire il grafico SPC.",
+    "acknowledge": "Conferma",
+    "sidePanel": {
+      "mean": "Media",
+      "sigma": "σ",
+      "cpk": "Cpk",
+      "anomalyCount": "Anomalie"
+    },
+    "kindLabels": {
+      "out-of-limit": "Fuori limite",
+      "drift": "Deriva",
+      "cluster": "Cluster"
+    },
+    "distribution": "Distribuzione tipi anomalia",
+    "kpis": {
+      "lotsMonitored": "Lotti monitorati",
+      "activeAlerts": "Allerte attive",
+      "avgFailureRate": "Tasso fail medio",
+      "lotsMonitoredHint": "Ultimi 180 giorni",
+      "avgCpk": "Cpk medio"
+    },
+    "table": {
+      "lot": "Lotto",
+      "product": "Prodotto",
+      "anomalies": "Anomalie",
+      "status": "Stato"
+    },
+    "noData": "Nessun dato disponibile"
+  },
+  "traceability": {
+    "title": "Tracciabilità",
+    "subtitle": "Grafo end-to-end: fornitori → lotti → test → audit → findings → documenti.",
+    "searchSerial": "Cerca per seriale o lotto",
+    "searchPlaceholder": "Cerca per lotto, serial, audit run, documento…",
+    "rootType": {
+      "lot": "Lotto",
+      "supplier": "Fornitore",
+      "finding": "Rilievo",
+      "test": "Test",
+      "document": "Documento"
+    },
+    "depth": "Profondità",
+    "legend": {
+      "title": "Legenda",
+      "lot": "Lotto",
+      "supplier": "Fornitore",
+      "test": "Test / misura",
+      "finding": "Rilievo",
+      "document": "Documento"
+    },
+    "edgeKinds": {
+      "contains": "Contiene",
+      "tested_by": "Testato da",
+      "produced_findings": "Ha generato rilievi",
+      "references": "Riferimento documentale",
+      "supplied_by": "Fornito da"
+    },
+    "noPath": "Nessun percorso trovato per questa radice.",
+    "noGraph": "Effettua una ricerca per visualizzare il grafo.",
+    "expandNode": "Espandi nodo",
+    "collapseNode": "Collassa nodo",
+    "nodeDetail": "Dettaglio nodo",
+    "openInDedicatedPage": "Apri pagina dedicata",
+    "resetLayout": "Reimposta layout",
+    "heroes": "Esempi di tracciabilità",
+    "heroesHint": "Seleziona un lotto d'esempio oppure cerca un seriale specifico.",
+    "query": "Ricerca lotto/seriale",
+    "nodesInGraph": "{count, plural, one {# nodo} other {# nodi}}",
+    "edgesInGraph": "{count, plural, one {# relazione} other {# relazioni}}",
+    "nodeTypes": {
+      "LOT": "Lotto",
+      "PART": "Pezzo / Seriale",
+      "SUPPLIER": "Fornitore",
+      "PROCESS": "Processo",
+      "TEST": "Test",
+      "AUDIT": "Audit Run",
+      "DOCUMENT": "Documento",
+      "FINDING": "Rilievo"
+    },
+    "selectedPath": "Percorso selezionato",
+    "noSelection": "Nessun nodo selezionato",
+    "nodeMeta": {
+      "id": "ID",
+      "kind": "Tipo",
+      "ref": "Riferimento"
+    }
+  },
+  "suppliers": {
+    "title": "Fornitori",
+    "subtitle": "TISAX status, risk score, conformità.",
+    "new": "Nuovo fornitore",
+    "columns": {
+      "name": "Ragione sociale",
+      "site": "Sito",
+      "tier": "Tier",
+      "tisax": "Livello TISAX",
+      "riskScore": "Risk score",
+      "conformance": "Conformance %",
+      "findings90d": "Rilievi 90gg",
+      "lastAudit": "Ultimo audit",
+      "onboardedDate": "Onboarding",
+      "category": "Categoria",
+      "country": "Paese"
+    },
+    "tiers": {
+      "tier1": "Tier 1",
+      "tier2": "Tier 2",
+      "tier3": "Tier 3",
+      "subSupplier": "Sub-fornitore"
+    },
+    "tisax": {
+      "al1": "AL1",
+      "al2": "AL2",
+      "al3": "AL3",
+      "notCertified": "Non certificato",
+      "pending": "In corso"
+    },
+    "riskLabels": {
+      "low": "Basso",
+      "medium": "Medio",
+      "high": "Alto",
+      "critical": "Critico"
+    },
+    "requestEvidence": "Richiedi evidenza",
+    "filters": {
+      "risk": "Livello di rischio",
+      "tisax": "Stato TISAX",
+      "country": "Paese",
+      "tier": "Tier",
+      "search": "Cerca per nome o sito"
+    },
+    "empty": "Nessun fornitore corrisponde ai filtri.",
+    "kpis": {
+      "total": "Fornitori totali",
+      "compliant": "TISAX compliant",
+      "atRisk": "A rischio",
+      "tier1": "Tier 1"
+    },
+    "table": {
+      "title": "Elenco fornitori",
+      "code": "Codice",
+      "name": "Nome",
+      "country": "Paese",
+      "tier": "Tier",
+      "risk": "Rischio",
+      "certs": "Certificati"
+    },
+    "drawer": {
+      "code": "Codice",
+      "country": "Paese",
+      "tier": "Tier",
+      "risk": "Risk score",
+      "certificates": "Certificati",
+      "recentLots": "Lotti recenti",
+      "recomputeRisk": "Ricalcola Rischio",
+      "addTisaxEvidence": "Aggiungi evidenza TISAX"
+    }
+  },
+  "csr": {
+    "title": "Customer Specific Requirements",
+    "subtitle": "Requisiti OEM e gap analysis verso specifiche VW, BMW, Stellantis e Mercedes.",
+    "oems": {
+      "vw": "Volkswagen Group",
+      "bmw": "BMW Group",
+      "stellantis": "Stellantis",
+      "mercedes": "Mercedes-Benz AG",
+      "audi": "Audi AG",
+      "porsche": "Porsche AG"
+    },
+    "columns": {
+      "oem": "OEM",
+      "standard": "Standard",
+      "requirement": "Requisito",
+      "productFamily": "Famiglia prodotto",
+      "frequency": "Frequenza",
+      "controlPlan": "In Control Plan",
+      "compliance": "Conformità",
+      "lastChecked": "Ultimo check",
+      "evidenceCount": "Evidenze"
+    },
+    "compliance": {
+      "met": "Conforme",
+      "partial": "Parziale",
+      "missing": "Mancante",
+      "unknown": "Da verificare"
+    },
+    "gapAnalysis": {
+      "title": "Gap analysis",
+      "runAnalysis": "Esegui gap analysis",
+      "generateRequest": "Genera richiesta evidenza",
+      "allCompliant": "Tutti i requisiti CSR sono coperti per questo OEM.",
+      "gapsFound": "{count, plural, one {# gap rilevato} other {# gap rilevati}}",
+      "missingEvidence": "Evidenze mancanti",
+      "lastChecked": "Ultimo check: {date}"
+    },
+    "requirementTypes": {
+      "annualAudit": "Audit di prodotto annuale",
+      "controlPlanEntry": "Voce nel Control Plan",
+      "escalationRule": "Regola di escalation",
+      "traceability": "Tracciabilità lotto / batch",
+      "supplierEvidence": "Evidenza fornitore",
+      "tisaxLevel": "Livello TISAX richiesto"
+    }
+  },
+  "rca": {
+    "title": "Root Cause Assistant",
+    "subtitle": "Assistente AI per ipotesi di causa, evidenze e metodologie 5-Why / Fishbone.",
+    "selectFinding": "Seleziona un finding per iniziare l'analisi.",
+    "noFindingSelected": "Seleziona un rilievo per avviare l'analisi.",
+    "runAnalysis": "Genera ipotesi",
+    "rerunAnalysis": "Rigenera ipotesi",
+    "hypothesesRanked": "Ipotesi ordinate per punteggio",
+    "evidenceFor": "Evidenze a favore",
+    "evidenceAgainst": "Evidenze contro",
+    "counterEvidence": "Contro-evidenze",
+    "similarCases": "Casi simili storici",
+    "noSimilarCases": "Nessun caso storico comparabile.",
+    "methodology": "Metodologia",
+    "adopt": "Adotta come causa radice (D4)",
+    "dismiss": "Scarta ipotesi",
+    "dismissReason": "Motivo dello scarto",
+    "adoptedBadge": "Adottata",
+    "dismissedBadge": "Scartata",
+    "score": "Punteggio",
+    "disclaimer": "L'AI assiste ma non decide. Ogni ipotesi richiede revisione umana prima di alimentare una CAPA.",
+    "openFindings": "Findings aperti",
+    "suggestRootCauses": "Suggerisci cause radice",
+    "running": "Analisi in corso…",
+    "hypotheses": "Ipotesi ordinate per verosimiglianza",
+    "saveAsRca": "Salva come RCA"
+  },
+  "reports": {
+    "title": "Audit Packages",
+    "subtitle": "Esporta dossier di audit firmati in modalità WORM.",
+    "wizard": {
+      "step1": "Seleziona esecuzione",
+      "step2": "Contenuti pacchetto",
+      "step3": "Sigillo WORM",
+      "step4": "Download"
+    },
+    "selectRun": "Seleziona esecuzione audit",
+    "selectRunHint": "Solo esecuzioni con stato «Completato» possono generare un pacchetto.",
+    "packageContents": "Contenuti del pacchetto",
+    "contentGroups": {
+      "auditReport": "Rapporto audit",
+      "checklist": "Checklist e risposte",
+      "findings": "Rilievi e severità",
+      "ncCapa": "Dossier NC/CAPA 8D",
+      "evidence": "Evidenze (foto / misure)",
+      "traceability": "Estratto di tracciabilità",
+      "documents": "Documenti di riferimento",
+      "supplierConformance": "Conformità fornitori",
+      "csrMapping": "Mapping CSR",
+      "signOff": "Firme di approvazione"
+    },
+    "recentPackages": "Pacchetti recenti",
+    "downloadPdf": "Scarica PDF",
+    "downloadZip": "Scarica ZIP",
+    "finalize": "Finalizza e sigilla",
+    "finalizing": "Sigillatura in corso…",
+    "sealedAt": "Sigillato il {date}",
+    "signedBy": "Firmato da {name}",
+    "hashLabel": "SHA-256",
+    "packageId": "Pacchetto {id}",
+    "empty": "Nessun pacchetto finalizzato. Avvia il wizard per crearne uno.",
+    "seal": {
+      "idleTitle": "Pronto per la sigillatura",
+      "idleBody": "Applica firma e hash SHA-256 immutabile sul pacchetto selezionato.",
+      "sealingTitle": "Sigillatura in corso",
+      "sealingBody": "Calcolo hash e scrittura su storage WORM…",
+      "sealedTitle": "Pacchetto sigillato",
+      "sealedBody": "Il pacchetto è immutabile e pronto per la consegna all'OEM.",
+      "seal": "Sigilla pacchetto"
+    },
+    "downloadCta": {
+      "title": "Pronto per il download",
+      "body": "Il pacchetto sigillato è disponibile nei formati PDF (sintetico) e ZIP (completo).",
+      "tokenExpires": "Il link firmato scade tra {minutes} minuti."
+    },
+    "kpis": {
+      "total": "Pacchetti totali",
+      "sealed": "Sigillati WORM",
+      "drafts": "Bozze",
+      "lastExport": "Ultimo export"
+    },
+    "table": {
+      "code": "Codice",
+      "state": "Stato",
+      "signedBy": "Firmato da",
+      "hash": "Hash",
+      "date": "Data"
+    },
+    "selectPackage": "Seleziona un pacchetto",
+    "packageViewer": {
+      "algorithm": "Algoritmo",
+      "hash": "Hash",
+      "signedAt": "Firmato il",
+      "signedBy": "Firmato da"
+    },
+    "sealAndSign": "Sigilla & Firma",
+    "sealing": "Sigillatura in corso…",
+    "unseal": "Annulla sigillo"
+  },
+  "settings": {
+    "title": "Impostazioni",
+    "subtitle": "Profilo, lingua, integrazioni e impianti.",
+    "nav": {
+      "profile": "Profilo",
+      "language": "Lingua",
+      "appearance": "Aspetto",
+      "notifications": "Notifiche",
+      "integrations": "Integrazioni",
+      "users": "Utenti",
+      "plant": "Stabilimento",
+      "security": "Sicurezza",
+      "about": "Informazioni"
+    },
+    "profile": {
+      "title": "Profilo",
+      "fullName": "Nome completo",
+      "email": "Email",
+      "role": "Ruolo",
+      "department": "Funzione",
+      "avatarUpload": "Carica avatar",
+      "saveProfile": "Salva profilo",
+      "roles": {
+        "qaManager": "QA Manager",
+        "auditor": "Auditor",
+        "supplierQuality": "Supplier Quality",
+        "operator": "Operatore",
+        "admin": "Amministratore"
+      }
+    },
+    "language": {
+      "title": "Lingua",
+      "description": "La lingua cambia immediatamente; la preferenza viene memorizzata su cookie per 12 mesi.",
+      "preferredLocale": "Lingua preferita",
+      "switcherAria": "Cambio lingua",
+      "switcher_aria": "Cambio lingua",
+      "italian": "Italiano",
+      "english": "Inglese",
+      "help": "Modifica la lingua dell'interfaccia.",
+      "note": "I termini tecnici (VDA 6.5, IATF 16949, TISAX) restano in forma canonica."
+    },
+    "appearance": {
+      "title": "Aspetto",
+      "darkOnlyNote": "Per coerenza con gli scenari operativi in stabilimento (scarsa luce ambientale), il tema scuro è l'unico supportato nella demo.",
+      "density": "Densità tabelle",
+      "densities": {
+        "compact": "Compatta",
+        "comfortable": "Comoda"
+      },
+      "accent": "Accento",
+      "monoFont": "Font monospace per ID e hash",
+      "darkOnly": "Modalità scura sempre attiva",
+      "darkOnlyReason": "Progettata per la leggibilità nel centro di controllo produzione."
+    },
+    "notifications": {
+      "title": "Notifiche",
+      "emailDigest": "Digest email giornaliero",
+      "criticalAlerts": "Allerta rilievi critici (A)",
+      "capaDueSoon": "Scadenze CAPA imminenti",
+      "weeklyKpi": "Report KPI settimanale",
+      "aiInsights": "Insight AI generati"
+    },
+    "integrations": {
+      "title": "Integrazioni",
+      "mes": "MES / SCADA",
+      "erp": "ERP",
+      "qms": "QMS / CAQ",
+      "dms": "DMS / PLM",
+      "comingSoon": "Disponibile prossimamente",
+      "connected": "Connesso",
+      "disconnected": "Disconnesso",
+      "configure": "Configura"
+    },
+    "users": {
+      "title": "Utenti",
+      "invite": "Invita utente",
+      "columns": {
+        "name": "Nome",
+        "email": "Email",
+        "role": "Ruolo",
+        "lastLogin": "Ultimo accesso",
+        "status": "Stato"
+      },
+      "empty": "Nessun utente configurato."
+    },
+    "plant": {
+      "title": "Stabilimento corrente",
+      "plantCode": "Codice stabilimento",
+      "plantName": "Nome stabilimento",
+      "line": "Linea",
+      "shift": "Turno",
+      "timezone": "Fuso orario",
+      "infoLockedForDemo": "Queste informazioni sono bloccate per la demo e non possono essere modificate."
+    },
+    "security": {
+      "title": "Sicurezza",
+      "sso": "Single Sign-On",
+      "mfa": "Autenticazione a due fattori",
+      "sessionTimeout": "Timeout sessione",
+      "auditLog": "Audit log di sistema",
+      "lastLogin": "Ultimo accesso: {date}"
+    },
+    "plants": {
+      "title": "Impianti"
+    },
+    "empty": "Nessun elemento"
+  },
+  "copilot": {
+    "aiSuggestion": "Suggerimento AI",
+    "explainedByEvidence": "Spiegato da evidenze",
+    "noAnswerWithoutSource": "Nessuna risposta senza fonte documentale",
+    "humanInTheLoop": "Human in the loop",
+    "neverAutonomousDecision": "L'AI non prende mai decisioni autonome",
+    "reviewRequired": "Revisione umana richiesta",
+    "confidenceLabel": "Confidenza del modello",
+    "generatedAt": "Generato il {date}",
+    "modelVersion": "Modello · {version}",
+    "dataAct": "Dati · {date}",
+    "policyBadge": "Evidence-first policy attiva",
+    "escalateToHuman": "Inoltra a revisore umano",
+    "feedback": {
+      "title": "Il suggerimento è stato utile?",
+      "helpful": "Utile",
+      "notHelpful": "Non utile",
+      "commentPlaceholder": "Aggiungi un commento per il team di AI governance (opzionale)"
+    }
+  },
+  "worm": {
+    "sealedAt": "Sigillato il",
+    "sealedBy": "Firmato da",
+    "hash": "Hash",
+    "fingerprint": "Fingerprint",
+    "algorithmSha256": "Algoritmo · SHA-256",
+    "integrityVerified": "Integrità verificata",
+    "integrityFailed": "Integrità compromessa",
+    "wormNote": "Storage WORM (Write Once Read Many) · pacchetto immutabile.",
+    "certificateChain": "Catena di certificazione",
+    "signatureValid": "Firma valida",
+    "signatureInvalid": "Firma non valida",
+    "verifyAgain": "Riverifica integrità"
+  },
+  "clauses": {
+    "popover": {
+      "iatf_9_2_2_4": "IATF 16949 § 9.2.2.4 — Product Audit: audit risk-based su caratteristiche del prodotto (dimensionali, funzionali, materiali, imballo, etichettatura). Può utilizzare metodi cliente come VDA 6.5.",
+      "iatf_10_2_3": "IATF 16949 § 10.2.3 — Problem Solving: richiede un processo documentato di risoluzione dei problemi con root cause analysis, azioni correttive, verifica di efficacia e prevenzione della ricorrenza.",
+      "iatf_7_2_3": "IATF 16949 § 7.2.3 — Competenza Internal Auditor: dimostrabile attraverso documentazione, include competenze su tecniche di campionamento e misura per gli auditor di prodotto.",
+      "iatf_8_6_5": "IATF 16949 § 8.6.5 — Statutory and Regulatory Conformity: approccio sistematico per identificare e rispettare requisiti cogenti applicabili a prodotto e processo.",
+      "vda_6_5_2020": "VDA 6.5 (ed. 03/2020) — Product Audit: sostituisce l'edizione 2008, include aspettative del cliente finale oltre alla specifica scritta.",
+      "vda_6_5_3_2": "VDA 6.5 § 3.2 — Classificazione difetti A/B/C: definizione rigorosa e regole di escalation verso OEM.",
+      "iso_19011": "ISO 19011 — Linee guida per audit di sistemi di gestione: principi, competenze, programmi e piani audit.",
+      "unece_r155": "UNECE R155 — Cyber Security Management System per veicoli: rilevante per prodotti connected / software-defined.",
+      "unece_r156": "UNECE R156 — Software Update Management System per veicoli.",
+      "tisax_al2": "TISAX AL2 — Assessment Level 2 per scambio di informazioni sensibili nella filiera automotive.",
+      "gdpr_art_32": "GDPR art. 32 — Sicurezza del trattamento: misure tecniche e organizzative adeguate ai rischi.",
+      "ai_act_high_risk": "AI Act — Sistemi AI ad alto rischio: obblighi di gestione del rischio, qualità dei dati, supervisione umana, trasparenza."
+    }
+  },
+  "errors": {
+    "generic": "Qualcosa è andato storto. Riprova o contatta l'amministratore.",
+    "network": "Errore di rete. Verifica la connessione e riprova.",
+    "unauthorized": "Non hai i permessi per eseguire questa operazione.",
+    "notFound": "Risorsa non trovata.",
+    "validation": "Uno o più campi non sono validi.",
+    "fileTooLarge": "File troppo grande. Dimensione massima: {size} MB.",
+    "unsupportedFileType": "Tipo di file non supportato.",
+    "uploadFailed": "Upload fallito. Riprova.",
+    "saveFailed": "Salvataggio fallito.",
+    "conflict": "La risorsa è stata modificata da un altro utente. Ricarica per vedere i cambiamenti."
+  },
+  "auth": {
+    "signIn": "Accedi",
+    "signInDemo": "Accedi come utente demo",
+    "signOut": "Esci",
+    "demoNote": "Ambiente demo — utente pre-selezionato, nessuna password richiesta.",
+    "continueAs": "Continua come {name}"
+  },
+  "a11y": {
+    "closeDialog": "Chiudi finestra di dialogo",
+    "closeDrawer": "Chiudi pannello laterale",
+    "sortAscending": "Ordina crescente",
+    "sortDescending": "Ordina decrescente",
+    "selectRow": "Seleziona riga",
+    "selectAllRows": "Seleziona tutte le righe",
+    "toggleTheme": "Cambia tema",
+    "mainNavigation": "Navigazione principale",
+    "pageNavigation": "Paginazione",
+    "pressToContinue": "Premi Invio per continuare"
+  }
+}

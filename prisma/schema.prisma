@@ -1,0 +1,667 @@
+// prisma/schema.prisma
+// AI Quality & Audit Companion — VDA 6.5 / IATF 16949 backend
+// Target: SQLite (dev). SQLite does not support native enums in Prisma,
+// so enums are represented as String columns and validated at the Zod
+// boundary via the TypeScript mirrors in src/lib/enums.ts.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// ---------- GEOGRAPHY ----------
+
+model Plant {
+  id        String   @id @default(cuid())
+  code      String   @unique // "WOB", "MUC", "STR", "ING", "ZUF"
+  name      String // "Wolfsburg Plant"
+  city      String
+  country   String   @default("IT") // locales are it/en; plant country varies
+  createdAt DateTime @default(now())
+
+  sites Site[]
+
+  @@index([code])
+}
+
+model Site {
+  id        String   @id @default(cuid())
+  plantId   String
+  plant     Plant    @relation(fields: [plantId], references: [id], onDelete: Cascade)
+  code      String   @unique // "WOB-Line-04", "MUC-EOL-2"
+  name      String
+  kind      String // SiteKind: PRODUCTION_LINE | WAREHOUSE | LAB | OFFICE
+  createdAt DateTime @default(now())
+
+  @@index([plantId])
+}
+
+// ---------- IDENTITY & ACCESS ----------
+
+model User {
+  id             String   @id @default(cuid())
+  email          String   @unique
+  name           String
+  role           String // UserRole: ADMIN | AUDITOR | QUALITY_MGR | SUPPLIER_MGR | VIEWER
+  locale         String   @default("it") // "it" | "en"
+  department     String? // "Quality", "Supplier Quality", "Production"
+  plantCode      String? // FK-lookup into Plant.code (soft link for demo)
+  certifications String? // JSON array: ["VDA6.5 Auditor", "IATF Lead", "ISO 19011"]
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  auditsOwned    AuditRun[]     @relation("AuditLead")
+  auditsAssigned AuditRun[]     @relation("AuditAssignees")
+  findings       Finding[]      @relation("FindingAuthor")
+  ncsOwned       Nonconformity[] @relation("NcOwner")
+  capaSteps      CapaStep[]     @relation("CapaStepOwner")
+  reviewedAi     AiSuggestion[] @relation("AiReviewer")
+  packagesSigned AuditPackage[] @relation("PackageSigner")
+  activity       ActivityLog[]
+  visionsReviewed VisionInspection[] @relation("VisionReviewer")
+
+  @@index([role])
+  @@index([plantCode])
+}
+
+// ---------- CUSTOMER / OEM ----------
+
+model Customer {
+  id               String @id @default(cuid())
+  name             String @unique // "Volkswagen AG", "BMW Group"
+  code             String @unique // "VW", "BMW", "MB", "AUDI", "POR"
+  headquartersCity String
+  country          String @default("DE")
+  contractOwner    String? // internal account manager name
+  createdAt        DateTime @default(now())
+
+  requirements CustomerRequirement[]
+  products     Product[]
+  programs     AuditProgram[]
+
+  @@index([code])
+}
+
+// OEM-specific rules (CSR = Customer-Specific Requirement)
+model CustomerRequirement {
+  id                   String    @id @default(cuid())
+  customerId           String
+  customer             Customer  @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  csrId                String // OEM-issued identifier, e.g. "VW-FormelQ-PA-2023-07"
+  title                String
+  description          String
+  clauseRefs           String // JSON array: ["IATF 9.2.2.4", "VDA 6.5 §5"]
+  auditFrequencyMonths Int // 12 = annual
+  controlPlanRequired  Boolean   @default(true)
+  escalationClasses    String // JSON array: ["A","B"] or ["A","B","systemic_C"]
+  effectiveFrom        DateTime
+  effectiveUntil       DateTime?
+  documentId           String?
+  document             Document? @relation(fields: [documentId], references: [id])
+  createdAt            DateTime  @default(now())
+  updatedAt            DateTime  @updatedAt
+
+  programs    AuditProgram[]
+  gapFindings CsrGap[]
+
+  @@unique([customerId, csrId])
+  @@index([customerId])
+}
+
+// ---------- PRODUCT & SUPPLY CHAIN ----------
+
+model Product {
+  id               String    @id @default(cuid())
+  partNumber       String    @unique // "VW-8K0907468G"
+  family           String // "Brake Caliper", "ECU Housing", "Harness"
+  description      String
+  customerId       String
+  customer         Customer  @relation(fields: [customerId], references: [id])
+  productionLine   String // "Line-04 Wolfsburg"
+  plantCode        String
+  status           String // ProductStatus: SERIAL | PPAP | PRE_SERIAL | EOL | SUSPENDED
+  safetyRelevant   Boolean   @default(false)
+  regulated        Boolean   @default(false)
+  controlPlanRef   String?
+  controlPlanDocId String?
+  controlPlanDoc   Document? @relation("ProductControlPlan", fields: [controlPlanDocId], references: [id])
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  suppliers ProductSupplier[]
+  plans     AuditPlan[]
+  runs      AuditRun[]
+  lots      Lot[]
+  visions   VisionInspection[]
+
+  @@index([customerId])
+  @@index([plantCode])
+  @@index([family])
+  @@index([status])
+}
+
+model Supplier {
+  id                 String    @id @default(cuid())
+  name               String    @unique
+  code               String    @unique // "SUP-0001"
+  tier               Int
+  country            String    @default("DE")
+  city               String
+  tisaxStatus        String // TisaxStatus: ACTIVE | EXPIRING | EXPIRED | NONE
+  tisaxLabel         String?
+  tisaxExpiresAt     DateTime?
+  iatfCertified      Boolean   @default(false)
+  iso9001            Boolean   @default(true)
+  riskScore          Int // 0..100
+  riskLastComputedAt DateTime?
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+
+  products     ProductSupplier[]
+  certificates Document[]        @relation("SupplierCertificates")
+  lots         Lot[]
+
+  @@index([tier])
+  @@index([riskScore])
+}
+
+model ProductSupplier {
+  productId  String
+  supplierId String
+  product    Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  supplier   Supplier @relation(fields: [supplierId], references: [id], onDelete: Cascade)
+  sinceDate  DateTime
+  role       String // "PRIMARY" | "SECONDARY" | "SUB_COMPONENT"
+
+  @@id([productId, supplierId])
+  @@index([supplierId])
+}
+
+// ---------- AUDIT PROGRAM / PLAN / RUN ----------
+
+model AuditProgram {
+  id         String               @id @default(cuid())
+  name       String
+  year       Int
+  customerId String?
+  customer   Customer?            @relation(fields: [customerId], references: [id])
+  csrId      String?
+  csr        CustomerRequirement? @relation(fields: [csrId], references: [id])
+  clauseRefs String // JSON array
+  riskBasis  String // JSON: { method: "FMEA", weights: {...} }
+  status     String // ProgramStatus: DRAFT | APPROVED | EXECUTING | CLOSED
+  createdAt  DateTime             @default(now())
+  updatedAt  DateTime             @updatedAt
+
+  plans   AuditPlan[]
+  csrGaps CsrGap[]
+
+  @@index([year])
+  @@index([customerId])
+  @@index([status])
+}
+
+model AuditPlan {
+  id              String       @id @default(cuid())
+  programId       String
+  program         AuditProgram @relation(fields: [programId], references: [id], onDelete: Cascade)
+  productId       String
+  product         Product      @relation(fields: [productId], references: [id])
+  scheduledFor    DateTime
+  frequencyMonths Int
+  scope           String // JSON
+  samplePlan      String // JSON
+  status          String // PlanStatus: PLANNED | IN_PROGRESS | DONE | CANCELLED
+  createdAt       DateTime     @default(now())
+
+  runs           AuditRun[]
+  checklistItems ChecklistItem[]
+
+  @@index([scheduledFor])
+  @@index([status])
+  @@index([productId])
+}
+
+model AuditRun {
+  id            String    @id @default(cuid())
+  planId        String
+  plan          AuditPlan @relation(fields: [planId], references: [id], onDelete: Cascade)
+  productId     String
+  product       Product   @relation(fields: [productId], references: [id])
+  leadAuditorId String
+  leadAuditor   User      @relation("AuditLead", fields: [leadAuditorId], references: [id])
+  assignees     User[]    @relation("AuditAssignees")
+  startedAt     DateTime?
+  completedAt   DateTime?
+  status        String // RunStatus: SCHEDULED | IN_PROGRESS | REPORTED | SIGNED | CANCELLED
+  overallResult String? // RunResult: PASS | PASS_WITH_FINDINGS | FAIL
+  summary       String?
+  clauseRefs    String // JSON array
+  riskScore     Int?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  items    ChecklistItem[]
+  findings Finding[]
+  package  AuditPackage?
+
+  @@index([planId])
+  @@index([status])
+  @@index([productId])
+  @@index([startedAt])
+}
+
+// ---------- CHECKLIST ----------
+
+// Template items are organisation-level, reusable across runs.
+// Instance items (planId or runId set) are concrete executions.
+model ChecklistTemplate {
+  id          String   @id @default(cuid())
+  name        String   @unique // "VDA 6.5 Base Template v1"
+  description String?
+  locale      String   @default("it")
+  version     String   @default("1.0")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  items ChecklistItem[]
+
+  @@index([locale])
+}
+
+model ChecklistItem {
+  id             String             @id @default(cuid())
+  kind           String // ChecklistKind: TEMPLATE | INSTANCE
+  templateId     String?
+  template       ChecklistTemplate? @relation(fields: [templateId], references: [id])
+  clonedFromId   String? // if INSTANCE, the source TEMPLATE item id
+  planId         String?
+  plan           AuditPlan?         @relation(fields: [planId], references: [id], onDelete: Cascade)
+  runId          String?
+  run            AuditRun?          @relation(fields: [runId], references: [id], onDelete: Cascade)
+  sequence       Int
+  category       String // VdaCategory
+  clauseRef      String // "VDA 6.5 §5.2"
+  question       String
+  questionKey    String? // i18n key
+  severity       String // Severity: CRITICAL | MAJOR | MINOR
+  expectedAnswer String?
+  response       String? // "OK" | "NOK" | "N/A"
+  responseNote   String?
+  evidenceIds    String             @default("[]") // JSON array of Evidence.id
+  scoredAt       DateTime?
+
+  findings Finding[]
+
+  @@index([kind])
+  @@index([category])
+  @@index([runId])
+  @@index([planId])
+  @@index([templateId])
+}
+
+// ---------- FINDINGS, NONCONFORMITIES, CAPA ----------
+
+model Finding {
+  id              String         @id @default(cuid())
+  runId           String
+  run             AuditRun       @relation(fields: [runId], references: [id], onDelete: Cascade)
+  checklistItemId String?
+  checklistItem   ChecklistItem? @relation(fields: [checklistItemId], references: [id])
+  authorId        String
+  author          User           @relation("FindingAuthor", fields: [authorId], references: [id])
+  title           String
+  description     String
+  classification  String // DefectClass: A | B | C
+  severity        String // Severity
+  clauseRef       String
+  status          String // FindingStatus: OPEN | IN_PROGRESS | CLOSED | REJECTED
+  evidenceIds     String         @default("[]")
+  aiSuggested     Boolean        @default(false)
+  aiConfidence    Float?
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+
+  nonconformity Nonconformity?
+
+  @@index([runId])
+  @@index([classification])
+  @@index([status])
+  @@index([severity])
+  @@index([createdAt])
+}
+
+model Nonconformity {
+  id             String    @id @default(cuid())
+  findingId      String    @unique
+  finding        Finding   @relation(fields: [findingId], references: [id], onDelete: Cascade)
+  ncNumber       String    @unique // "NC-2026-00042"
+  ownerId        String
+  owner          User      @relation("NcOwner", fields: [ownerId], references: [id])
+  classification String // DefectClass
+  escalated      Boolean   @default(false)
+  escalatedAt    DateTime?
+  escalationNote String?
+  status         String // NcStatus: OPEN | CONTAINMENT | RCA | CAPA | VERIFICATION | CLOSED
+  containment    String?
+  linkedLotIds   String    @default("[]") // JSON array of Lot.id
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  capa CapaAction?
+
+  @@index([status])
+  @@index([classification])
+  @@index([ownerId])
+}
+
+// 8D CAPA — one per NC. Steps D1..D8 live in CapaStep.
+model CapaAction {
+  id                      String        @id @default(cuid())
+  ncId                    String        @unique
+  nc                      Nonconformity @relation(fields: [ncId], references: [id], onDelete: Cascade)
+  openedAt                DateTime      @default(now())
+  targetCloseAt           DateTime?
+  actualCloseAt           DateTime?
+  effectivenessVerifiedAt DateTime?
+  effectivenessScore      Float?
+  status                  String // CapaStatus: OPEN | IN_PROGRESS | VERIFIED | CLOSED | REOPENED
+
+  steps CapaStep[]
+
+  @@index([status])
+  @@index([openedAt])
+}
+
+model CapaStep {
+  id          String     @id @default(cuid())
+  capaId      String
+  capa        CapaAction @relation(fields: [capaId], references: [id], onDelete: Cascade)
+  step        String // EightDStep: D1..D8
+  title       String
+  description String
+  ownerId     String?
+  owner       User?      @relation("CapaStepOwner", fields: [ownerId], references: [id])
+  dueAt       DateTime?
+  doneAt      DateTime?
+  status      String // StepStatus: TODO | IN_PROGRESS | DONE | BLOCKED
+  evidenceIds String     @default("[]")
+
+  @@unique([capaId, step])
+  @@index([capaId])
+  @@index([status])
+}
+
+// ---------- DOCUMENTS, CHUNKS, EMBEDDINGS, EVIDENCE ----------
+
+model Document {
+  id             String    @id @default(cuid())
+  type           String // DocumentType
+  title          String
+  reference      String    @unique // "CP-VW-8K0907468G-v4"
+  version        String
+  effectiveFrom  DateTime
+  effectiveUntil DateTime?
+  locale         String    @default("it")
+  filePath       String?
+  storageHash    String // sha256 of canonical text
+  mimeType       String    @default("application/pdf")
+  supplierId     String?
+  supplier       Supplier? @relation("SupplierCertificates", fields: [supplierId], references: [id])
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  chunks           DocumentChunk[]
+  csrLinks         CustomerRequirement[]
+  asControlPlanFor Product[]             @relation("ProductControlPlan")
+
+  @@index([type])
+  @@index([reference])
+  @@index([supplierId])
+}
+
+model DocumentChunk {
+  id          String   @id @default(cuid())
+  documentId  String
+  document    Document @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  sequence    Int
+  text        String
+  tokens      Int
+  pageFrom    Int?
+  pageTo      Int?
+  headingPath String?
+  embedding   String // JSON array of 16 floats (deterministic stub)
+  createdAt   DateTime @default(now())
+
+  @@index([documentId])
+  @@index([sequence])
+}
+
+model Evidence {
+  id           String   @id @default(cuid())
+  kind         String // EvidenceKind: IMAGE | PDF | LOG | MEASUREMENT | SIGNATURE | SCREENSHOT
+  label        String
+  path         String
+  sha256       String
+  worm         Boolean  @default(false)
+  capturedAt   DateTime @default(now())
+  capturedById String?
+  metadata     String   @default("{}") // JSON
+
+  @@index([kind])
+  @@index([sha256])
+  @@index([capturedAt])
+}
+
+// ---------- LOTS, TEST RESULTS, SPC ----------
+
+model Lot {
+  id                String    @id @default(cuid())
+  lotNumber         String    @unique // "L-2026-04-17-0042"
+  productId         String
+  product           Product   @relation(fields: [productId], references: [id])
+  supplierId        String?
+  supplier          Supplier? @relation(fields: [supplierId], references: [id])
+  quantity          Int
+  producedAt        DateTime
+  releasedAt        DateTime?
+  status            String // LotStatus: IN_PROCESS | RELEASED | HOLD | REJECTED | RECALLED
+  traceabilityDepth Int       @default(1)
+
+  results TestResult[]
+  visions VisionInspection[]
+
+  @@index([productId])
+  @@index([supplierId])
+  @@index([producedAt])
+  @@index([status])
+}
+
+model TestResult {
+  id             String   @id @default(cuid())
+  lotId          String
+  lot            Lot      @relation(fields: [lotId], references: [id], onDelete: Cascade)
+  characteristic String // "shaft_diameter_mm"
+  unit           String
+  value          Float
+  usl            Float
+  lsl            Float
+  target         Float?
+  sigma          Float?
+  pass           Boolean
+  measuredAt     DateTime
+  instrumentId   String?
+  operatorId     String?
+
+  @@index([lotId])
+  @@index([characteristic])
+  @@index([measuredAt])
+  @@index([pass])
+}
+
+// ---------- TRACEABILITY GRAPH ----------
+
+model TraceabilityNode {
+  id        String   @id @default(cuid())
+  kind      String // NodeKind: LOT | PART | SUPPLIER | PROCESS | TEST | AUDIT | DOCUMENT | FINDING
+  refId     String
+  label     String
+  metadata  String   @default("{}")
+  createdAt DateTime @default(now())
+
+  outgoing TraceabilityEdge[] @relation("EdgeFrom")
+  incoming TraceabilityEdge[] @relation("EdgeTo")
+
+  @@unique([kind, refId])
+  @@index([kind])
+}
+
+model TraceabilityEdge {
+  id        String           @id @default(cuid())
+  fromId    String
+  from      TraceabilityNode @relation("EdgeFrom", fields: [fromId], references: [id], onDelete: Cascade)
+  toId      String
+  to        TraceabilityNode @relation("EdgeTo", fields: [toId], references: [id], onDelete: Cascade)
+  relation  String // "SUPPLIED_BY", "PART_OF", "TESTED_IN", "AUDITED_BY", "DERIVED_FROM"
+  weight    Float            @default(1.0)
+  createdAt DateTime         @default(now())
+
+  @@index([fromId])
+  @@index([toId])
+  @@index([relation])
+}
+
+// ---------- VISION & ANOMALY ----------
+
+model VisionInspection {
+  id                 String        @id @default(cuid())
+  productId          String
+  product            Product       @relation(fields: [productId], references: [id])
+  lotId              String?
+  lot                Lot?          @relation(fields: [lotId], references: [id])
+  imagePath          String
+  imageSha256        String
+  capturedAt         DateTime      @default(now())
+  station            String
+  overallDefectClass String? // DefectClass: A | B | C | null (OK)
+  confidence         Float
+  reviewedById       String?
+  reviewer           User?         @relation("VisionReviewer", fields: [reviewedById], references: [id])
+  reviewedAt         DateTime?
+  humanAgrees        Boolean?
+
+  defects VisionDefect[]
+
+  @@index([productId])
+  @@index([lotId])
+  @@index([overallDefectClass])
+  @@index([capturedAt])
+}
+
+// Individual detections within a VisionInspection. Kept as its own row so we
+// can query per-defect and attach per-defect AI suggestions if needed.
+model VisionDefect {
+  id           String           @id @default(cuid())
+  inspectionId String
+  inspection   VisionInspection @relation(fields: [inspectionId], references: [id], onDelete: Cascade)
+  label        String // "scratch", "dent", "missing_label", "crack", ...
+  defectClass  String // DefectClass: A | B | C
+  bboxX        Int
+  bboxY        Int
+  bboxW        Int
+  bboxH        Int
+  confidence   Float
+  createdAt    DateTime         @default(now())
+
+  @@index([inspectionId])
+  @@index([defectClass])
+  @@index([label])
+}
+
+// ---------- CSR GAP ANALYSIS ----------
+
+model CsrGap {
+  id             String              @id @default(cuid())
+  programId      String
+  program        AuditProgram        @relation(fields: [programId], references: [id], onDelete: Cascade)
+  csrId          String
+  csr            CustomerRequirement @relation(fields: [csrId], references: [id], onDelete: Cascade)
+  requirement    String
+  evidenceRefIds String              @default("[]") // JSON array
+  status         String // GapStatus: OPEN | RESOLVED | RISK_ACCEPTED
+  severity       String
+  notes          String?
+  detectedAt     DateTime            @default(now())
+  resolvedAt     DateTime?
+
+  @@index([programId])
+  @@index([status])
+  @@index([csrId])
+}
+
+// ---------- AI SUGGESTIONS (ASSISTIVE ONLY) ----------
+
+model AiSuggestion {
+  id           String    @id @default(cuid())
+  kind         String // SuggestionKind
+  subjectType  String // "Finding" | "Nonconformity" | "VisionInspection" | "Lot" | "AuditProgram"
+  subjectId    String
+  payload      String // JSON: kind-specific
+  citations    String    @default("[]") // JSON: [{ documentId, chunkId, quote, pageFrom, pageTo }]
+  confidence   Float
+  rationale    String?
+  reviewedById String?
+  reviewer     User?     @relation("AiReviewer", fields: [reviewedById], references: [id])
+  reviewedAt   DateTime?
+  accepted     Boolean?
+  createdAt    DateTime  @default(now())
+
+  @@index([kind])
+  @@index([subjectType, subjectId])
+  @@index([createdAt])
+}
+
+// ---------- AUDIT PACKAGE (EXPORT, SIGNED, WORM) ----------
+
+model AuditPackage {
+  id          String    @id @default(cuid())
+  runId       String    @unique
+  run         AuditRun  @relation(fields: [runId], references: [id], onDelete: Cascade)
+  version     Int       @default(1)
+  manifest    String // JSON
+  contentHash String // sha256 of canonical manifest
+  signedAt    DateTime?
+  signedById  String?
+  signer      User?     @relation("PackageSigner", fields: [signedById], references: [id])
+  signature   String? // HMAC(contentHash, ENV.SIGNING_KEY)
+  worm        Boolean   @default(false)
+  exportPath  String?
+  createdAt   DateTime  @default(now())
+
+  @@index([signedAt])
+  @@index([worm])
+}
+
+// ---------- ACTIVITY LOG (AUDIT TRAIL) ----------
+
+model ActivityLog {
+  id         String   @id @default(cuid())
+  actorId    String?
+  actor      User?    @relation(fields: [actorId], references: [id])
+  action     String // "audit.run.start", "finding.create", ...
+  entityType String
+  entityId   String
+  diff       String? // JSON before/after
+  ip         String?
+  userAgent  String?
+  createdAt  DateTime @default(now())
+
+  @@index([actorId])
+  @@index([entityType, entityId])
+  @@index([createdAt])
+  @@index([action])
+}
