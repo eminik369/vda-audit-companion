@@ -21,21 +21,51 @@ export interface TraceEdge {
 }
 
 interface TraceabilityInput {
-  kind: 'lot' | 'serial' | 'auditRun';
-  id: string;
+  kind?: 'lot' | 'serial' | 'auditRun';
+  id?: string;
   depth?: number;
+  /** Max nodes to return when no specific root is requested. */
+  limit?: number;
 }
 
 /**
  * Explore the TraceabilityNode graph up to `depth` hops outward from
  * the starting entity. Returns both nodes and edges so the UI can
  * lay them out with `recharts` Sankey / custom renderer.
+ *
+ * When called with no `kind`/`id`, returns a slice of the whole graph
+ * (top `limit` nodes by recency) so the page is populated out-of-box.
  */
 export async function getTraceabilityFor(
-  input: TraceabilityInput,
+  input: TraceabilityInput = {},
 ): Promise<{ nodes: TraceNode[]; edges: TraceEdge[] }> {
   const depth = Math.min(5, Math.max(1, input.depth ?? 2));
+  const limit = Math.min(200, Math.max(20, input.limit ?? 80));
   try {
+    // No specific root → return a connected slice of the whole graph.
+    if (!input.kind || !input.id) {
+      const allNodes = await prisma.traceabilityNode.findMany({
+        take: limit,
+        orderBy: { createdAt: 'desc' },
+      });
+      const ids = allNodes.map((n) => n.id);
+      const edgeRows = await prisma.traceabilityEdge.findMany({
+        where: {
+          AND: [{ fromId: { in: ids } }, { toId: { in: ids } }],
+        },
+      });
+      return {
+        nodes: allNodes.map(mapNode),
+        edges: edgeRows.map((e) => ({
+          id: e.id,
+          fromId: e.fromId,
+          toId: e.toId,
+          relation: e.relation,
+          weight: e.weight,
+        })),
+      };
+    }
+
     const nodeKind =
       input.kind === 'lot'
         ? 'LOT'
@@ -98,10 +128,11 @@ function mapNode(row: {
   refId: string;
   label: string;
   metadata: string;
-}): TraceNode {
+}): TraceNode & { type: string } {
   return {
     id: row.id,
     kind: row.kind,
+    type: row.kind, // alias so the SVG renderer (which expects `type`) works
     refId: row.refId,
     label: row.label,
     metadata: safeJsonObject(row.metadata, {}),
